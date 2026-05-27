@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML & CSS Quiz — Bilimingni Sinab Ko'r!</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050A14;
+  --surface: #0D1B2A;
+  --surface2: #112233;
+  --accent: #00F5FF;
+  --accent2: #FF006E;
+  --accent3: #FFD600;
+  --gold: #FFD600;
+  --green: #00FF88;
+  --red: #FF3355;
+  --text: #E8F4FF;
+  --text-dim: #7A9ABB;
+  --border: rgba(0,245,255,0.2);
+  --glow: 0 0 20px rgba(0,245,255,0.4);
+  --glow2: 0 0 20px rgba(255,0,110,0.4);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0,245,255,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,0,110,0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--d,3s) infinite alternate;
+  opacity: var(--o, 0.5);
+}
+
+@keyframes twinkle {
+  from { opacity: 0.1; transform: scale(0.8); }
+  to { opacity: var(--o, 0.8); transform: scale(1.2); }
+}
+
+/* Grid lines */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: 
+    linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+#app { position: relative; z-index: 1; }
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(5,10,20,0.8);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.4rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+  text-shadow: none;
+}
+
+.coin-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,214,0,0.1);
+  border: 1px solid rgba(255,214,0,0.4);
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  box-shadow: 0 0 15px rgba(255,214,0,0.2);
+  transition: all 0.3s;
+}
+
+.coin-display.gain { animation: coinGain 0.5s ease; }
+.coin-display.lose { animation: coinLose 0.5s ease; }
+
+@keyframes coinGain {
+  0%,100%{transform:scale(1)} 50%{transform:scale(1.2); box-shadow: 0 0 30px rgba(0,255,136,0.6);}
+}
+@keyframes coinLose {
+  0%,100%{transform:scale(1)} 50%{transform:scale(0.9); box-shadow: 0 0 30px rgba(255,51,85,0.6);}
+}
+
+.coin-icon { font-size: 1.3rem; animation: spin 3s linear infinite; }
+@keyframes spin { from{transform:rotateY(0)} to{transform:rotateY(360deg)} }
+
+/* ===== HOME SCREEN ===== */
+.home-screen {
+  min-height: calc(100vh - 65px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.home-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.home-title span {
+  display: block;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 100%;
+  animation: gradShift 3s linear infinite;
+}
+
+@keyframes gradShift {
+  0%{background-position:0% 50%} 100%{background-position:200% 50%}
+}
+
+.home-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-dim);
+  margin-bottom: 48px;
+  animation: fadeInUp 0.8s 0.2s ease both;
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  width: 100%;
+  margin-bottom: 48px;
+  animation: fadeInUp 0.8s 0.4s ease both;
+}
+
+.mode-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.mode-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(0,245,255,0.05));
+  pointer-events: none;
+}
+
+.mode-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.mode-card.html-easy:hover { border-color: var(--green); box-shadow: 0 0 20px rgba(0,255,136,0.3); }
+.mode-card.html-mid:hover { border-color: var(--accent3); box-shadow: 0 0 20px rgba(255,214,0,0.3); }
+.mode-card.html-hard:hover { border-color: var(--accent2); box-shadow: 0 0 20px rgba(255,0,110,0.3); }
+.mode-card.css-easy:hover { border-color: var(--accent); box-shadow: var(--glow); }
+.mode-card.css-mid:hover { border-color: #AA00FF; box-shadow: 0 0 20px rgba(170,0,255,0.3); }
+.mode-card.css-hard:hover { border-color: var(--accent2); box-shadow: var(--glow2); }
+
+.mode-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.mode-name { font-family: 'Orbitron', monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+.mode-desc { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 12px; }
+.mode-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.badge-easy { background: rgba(0,255,136,0.15); color: var(--green); border: 1px solid var(--green); }
+.badge-mid { background: rgba(255,214,0,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.badge-hard { background: rgba(255,0,110,0.15); color: var(--accent2); border: 1px solid var(--accent2); }
+
+.btn-all {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: white;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+  animation: fadeInUp 0.8s 0.6s ease both;
+  box-shadow: 0 4px 30px rgba(0,245,255,0.3);
+}
+.btn-all:hover { transform: scale(1.06); box-shadow: 0 8px 40px rgba(0,245,255,0.5); }
+
+/* ===== QUIZ SCREEN ===== */
+.quiz-screen {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quiz-info {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.quiz-stats {
+  display: flex;
+  gap: 16px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+}
+
+.stat-correct { color: var(--green); }
+.stat-wrong { color: var(--red); }
+
+/* Progress bar */
+.progress-wrap {
+  background: var(--surface);
+  border-radius: 50px;
+  height: 8px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 50px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px rgba(0,245,255,0.5);
+}
+
+/* Question card */
+.question-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.question-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+}
+
+.question-number {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.question-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.question-text code {
+  background: rgba(0,245,255,0.1);
+  border: 1px solid rgba(0,245,255,0.2);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: 'Courier New', monospace;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+
+.option-btn {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.option-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 70%, rgba(0,245,255,0.04));
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--glow);
+  background: rgba(0,245,255,0.05);
+}
+
+.option-btn.correct {
+  border-color: var(--green);
+  background: rgba(0,255,136,0.1);
+  box-shadow: 0 0 20px rgba(0,255,136,0.3);
+  animation: correctPop 0.4s ease;
+}
+
+.option-btn.wrong {
+  border-color: var(--red);
+  background: rgba(255,51,85,0.1);
+  box-shadow: 0 0 20px rgba(255,51,85,0.3);
+  animation: wrongShake 0.4s ease;
+}
+
+@keyframes correctPop {
+  0%{transform:scale(1)} 50%{transform:scale(1.04)} 100%{transform:scale(1)}
+}
+@keyframes wrongShake {
+  0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
+}
+
+.option-label {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  text-align: center;
+  line-height: 24px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-right: 10px;
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+
+.option-inner { display: flex; align-items: flex-start; gap: 0; }
+
+/* Feedback */
+.feedback {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  animation: feedbackIn 0.3s ease both;
+}
+
+@keyframes feedbackIn {
+  from{opacity:0; transform:scale(0.9)} to{opacity:1; transform:scale(1)}
+}
+
+.feedback.correct {
+  background: rgba(0,255,136,0.1);
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+.feedback.wrong {
+  background: rgba(255,51,85,0.1);
+  border: 1px solid var(--red);
+  color: var(--red);
+}
+
+.btn-next {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(90deg, var(--accent), rgba(0,245,255,0.7));
+  border: none;
+  border-radius: 12px;
+  color: var(--bg);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: var(--glow);
+}
+
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,245,255,0.5); }
+
+.btn-back {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+}
+.btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== RESULT SCREEN ===== */
+.result-screen {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  text-align: center;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.result-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  position: relative;
+  box-shadow: var(--glow), inset var(--glow);
+  animation: resultPulse 2s ease infinite;
+}
+
+@keyframes resultPulse {
+  0%,100%{box-shadow: var(--glow), inset 0 0 10px rgba(0,245,255,0.1)}
+  50%{box-shadow: 0 0 40px rgba(0,245,255,0.6), inset 0 0 20px rgba(0,245,255,0.15)}
+}
+
+.result-score {
+  font-family: 'Orbitron', monospace;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.result-total {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.result-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.result-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.result-stat-val {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.result-stat-lbl {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: white;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+}
+.btn-primary:hover { transform: scale(1.05); box-shadow: var(--glow); }
+
+.btn-secondary {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 14px 32px;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  letter-spacing: 2px;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* Floating coin */
+.float-coin {
+  position: fixed;
+  font-size: 1.5rem;
+  pointer-events: none;
+  z-index: 999;
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  animation: floatUp 1.2s ease forwards;
+}
+
+@keyframes floatUp {
+  from { opacity:1; transform:translateY(0) scale(1); }
+  to { opacity:0; transform:translateY(-80px) scale(1.4); }
+}
+
+.float-coin.plus { color: var(--green); text-shadow: 0 0 10px var(--green); }
+.float-coin.minus { color: var(--red); text-shadow: 0 0 10px var(--red); }
+
+/* Fireworks */
+.firework {
+  position: fixed;
+  pointer-events: none;
+  z-index: 998;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: particle-fly 1s ease forwards;
+}
+
+@keyframes particle-fly {
+  from { opacity:1; transform:translate(0,0) scale(1); }
+  to { opacity:0; transform:translate(var(--tx),var(--ty)) scale(0); }
+}
+
+/* hidden */
+.hidden { display: none !important; }
+
+/* Difficulty banner */
+.difficulty-banner {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.diff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px;
+  border-radius: 50px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.diff-pill.easy { background: rgba(0,255,136,0.1); border: 1px solid var(--green); color: var(--green); }
+.diff-pill.medium { background: rgba(255,214,0,0.1); border: 1px solid var(--gold); color: var(--gold); }
+.diff-pill.hard { background: rgba(255,0,110,0.1); border: 1px solid var(--accent2); color: var(--accent2); }
+
+/* Timer */
+.timer-bar-wrap {
+  height: 5px;
+  background: var(--surface);
+  border-radius: 3px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s linear, background 1s;
+}
+
+.scroll-top { display: flex; align-items: center; gap: 16px; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="grid-bg"></div>
+
+<div id="app">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">⚡ HTML & CSS QUIZ</div>
+    <div class="scroll-top">
+      <button class="btn-back hidden" id="btnHome" onclick="goHome()">← MENU</button>
+      <div class="coin-display" id="coinDisplay">
+        <span class="coin-icon">🪙</span>
+        <span id="coinCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME SCREEN -->
+  <div id="homeScreen" class="home-screen">
+    <h1 class="home-title">
+      Bilimingni<br>
+      <span>Sinab Ko'r!</span>
+    </h1>
+    <p class="home-subtitle">To'g'ri javob → +3 🪙 &nbsp;|&nbsp; Noto'g'ri javob → -1 🪙 &nbsp;|&nbsp; 600 ta savol tayyor!</p>
+
+    <div class="mode-cards">
+      <div class="mode-card html-easy" onclick="startQuiz('html','easy')">
+        <div class="mode-icon">📄</div>
+        <div class="mode-name">HTML — OSON</div>
+        <div class="mode-desc">Asosiy teglar, atributlar, tuzilma</div>
+        <span class="mode-badge badge-easy">OSON • 100 savol</span>
+      </div>
+      <div class="mode-card html-mid" onclick="startQuiz('html','medium')">
+        <div class="mode-icon">🔧</div>
+        <div class="mode-name">HTML — O'RTA</div>
+        <div class="mode-desc">Formalar, jadvallar, semantika</div>
+        <span class="mode-badge badge-mid">O'RTA • 100 savol</span>
+      </div>
+      <div class="mode-card html-hard" onclick="startQuiz('html','hard')">
+        <div class="mode-icon">🔥</div>
+        <div class="mode-name">HTML — QIYIN</div>
+        <div class="mode-desc">API, accessibility, kengaytirilgan</div>
+        <span class="mode-badge badge-hard">QIYIN • 100 savol</span>
+      </div>
+      <div class="mode-card css-easy" onclick="startQuiz('css','easy')">
+        <div class="mode-icon">🎨</div>
+        <div class="mode-name">CSS — OSON</div>
+        <div class="mode-desc">Selektorlar, ranglar, o'lchamlar</div>
+        <span class="mode-badge badge-easy">OSON • 100 savol</span>
+      </div>
+      <div class="mode-card css-mid" onclick="startQuiz('css','medium')">
+        <div class="mode-icon">⚙️</div>
+        <div class="mode-name">CSS — O'RTA</div>
+        <div class="mode-desc">Flexbox, Grid, animatsiyalar</div>
+        <span class="mode-badge badge-mid">O'RTA • 100 savol</span>
+      </div>
+      <div class="mode-card css-hard" onclick="startQuiz('css','hard')">
+        <div class="mode-icon">💎</div>
+        <div class="mode-name">CSS — QIYIN</div>
+        <div class="mode-desc">Custom properties, advanced layouts</div>
+        <span class="mode-badge badge-hard">QIYIN • 100 savol</span>
+      </div>
+    </div>
+
+    <button class="btn-all" onclick="startQuiz('all','all')">🚀 BARCHA 600 SAVOLNI BOSHLASH</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="quiz-screen hidden">
+    <div class="quiz-top">
+      <div>
+        <div class="quiz-info" id="quizModeLabel">HTML — OSON</div>
+        <div class="quiz-info" id="quizProgress">Savol 1 / 100</div>
+      </div>
+      <div class="quiz-stats">
+        <span class="stat-correct" id="statCorrect">✓ 0</span>
+        <span class="stat-wrong" id="statWrong">✗ 0</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+
+    <div class="difficulty-banner">
+      <span class="diff-pill" id="diffPill">OSON</span>
+    </div>
+
+    <div class="question-card">
+      <div class="question-number" id="qNumber">SAVOL 001</div>
+      <div class="question-text" id="qText">Savol yuklanmoqda...</div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="feedback hidden" id="feedback"></div>
+
+    <button class="btn-next hidden" id="btnNext" onclick="nextQuestion()">KEYINGI SAVOL →</button>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="result-screen hidden">
+    <div class="result-circle">
+      <div class="result-score" id="resultScore">0</div>
+      <div class="result-total" id="resultTotal">/ 0</div>
+    </div>
+    <div class="result-title" id="resultTitle">NATIJA</div>
+    <p id="resultMsg" style="color:var(--text-dim);margin-bottom:24px;font-size:1.1rem;"></p>
+    <div class="result-stats">
+      <div class="result-stat">
+        <div class="result-stat-val" style="color:var(--green)" id="resCorrect">0</div>
+        <div class="result-stat-lbl">TO'G'RI</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-val" style="color:var(--red)" id="resWrong">0</div>
+        <div class="result-stat-lbl">NOTO'G'RI</div>
+      </div>
+      <div class="result-stat">
+        <div class="result-stat-val" style="color:var(--gold)" id="resCoins">0</div>
+        <div class="result-stat-lbl">🪙 COIN</div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn-primary" id="btnRetry" onclick="retryQuiz()">🔄 QAYTA URINISH</button>
+      <button class="btn-secondary" onclick="goHome()">🏠 MENU</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STARS =====
+const starsEl = document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.3+Math.random()*0.7};animation-delay:${Math.random()*4}s`;
+  starsEl.appendChild(s);
+}
+
+// ===== QUESTIONS DATABASE =====
+const DB = {
+  html: {
+    easy: [
+      {q:"HTML qanday so'zning qisqartmasi?",o:["HyperText Markup Language","High-Tech Modern Language","HyperTransfer Markup Link","Home Text Markup Language"],a:0},
+      {q:"HTML faylining to'g'ri kengaytmasi qaysi?",o:[".html",".htm",".hml",".htx"],a:0},
+      {q:"HTML hujjatining asosiy tarkibiy qismi qaysi teg bilan boshlanadi?",o:["<html>","<head>","<body>","<start>"],a:0},
+      {q:"Sarlavhalar uchun qaysi teg ishlatiladi?",o:["<h1>–<h6>","<title>","<header>","<heading>"],a:0},
+      {q:"Paragraf uchun qaysi teg ishlatiladi?",o:["<p>","<para>","<text>","<par>"],a:0},
+      {q:"Havolalar uchun qaysi teg ishlatiladi?",o:["<a>","<link>","<href>","<url>"],a:0},
+      {q:"Rasm qo'shish uchun qaysi teg ishlatiladi?",o:["<img>","<image>","<pic>","<photo>"],a:0},
+      {q:"Ro'yxat elementi uchun qaysi teg ishlatiladi?",o:["<li>","<list>","<item>","<el>"],a:0},
+      {q:"Tartibsiz ro'yxat uchun qaysi teg ishlatiladi?",o:["<ul>","<ol>","<dl>","<list>"],a:0},
+      {q:"Tartibli ro'yxat uchun qaysi teg ishlatiladi?",o:["<ol>","<ul>","<nl>","<sl>"],a:0},
+      {q:"Qalin (bold) matn uchun qaysi teg ishlatiladi?",o:["<b>","<bold>","<strong> (semantik)","<thick>"],a:0},
+      {q:"Kursiv matn uchun qaysi teg ishlatiladi?",o:["<i>","<italic>","<em> (semantik)","<slant>"],a:0},
+      {q:"Satr bo'lish (yangi qator) uchun qaysi teg ishlatiladi?",o:["<br>","<break>","<nl>","<newline>"],a:0},
+      {q:"Gorizontal chiziq uchun qaysi teg ishlatiladi?",o:["<hr>","<line>","<hline>","<divider>"],a:0},
+      {q:"Jadval uchun qaysi teg ishlatiladi?",o:["<table>","<grid>","<tb>","<tbl>"],a:0},
+      {q:"Jadval qatori uchun qaysi teg ishlatiladi?",o:["<tr>","<row>","<td>","<tr/>"],a:0},
+      {q:"Jadval katakchasi uchun qaysi teg ishlatiladi?",o:["<td>","<tc>","<cell>","<th>"],a:0},
+      {q:"Jadval sarlavhasi katakchasi uchun qaysi teg ishlatiladi?",o:["<th>","<thead>","<header>","<td>"],a:0},
+      {q:"Form (shakl) uchun qaysi teg ishlatiladi?",o:["<form>","<input>","<field>","<data>"],a:0},
+      {q:"Matn kiritish maydoni uchun qaysi teg ishlatiladi?",o:["<input type='text'>","<textbox>","<textfield>","<entry>"],a:0},
+      {q:"Tugma uchun qaysi teg ishlatiladi?",o:["<button>","<btn>","<click>","<input>"],a:0},
+      {q:"Katta matn maydoni uchun qaysi teg ishlatiladi?",o:["<textarea>","<input type='big'>","<bigtext>","<multiline>"],a:0},
+      {q:"Havola atributining qiymati nima?",o:["href","src","link","url"],a:0},
+      {q:"Rasm manbasi uchun qaysi atribut ishlatiladi?",o:["src","href","link","source"],a:0},
+      {q:"<img> tegida muqobil matn uchun qaysi atribut ishlatiladi?",o:["alt","title","desc","text"],a:0},
+      {q:"HTML sharhi qanday yoziladi?",o:["<!-- izoh -->","// izoh","/* izoh */","# izoh"],a:0},
+      {q:"HTML5 DOCTYPE deklaratsiyasi qanday yoziladi?",o:["<!DOCTYPE html>","<DOCTYPE>","<!HTML5>","<doctype html>"],a:0},
+      {q:"<head> tegi ichida nima joylashadi?",o:["Meta ma'lumotlar, title, CSS/JS havolalar","Ko'rinadigan kontent","Rasmlar","Matnlar"],a:0},
+      {q:"Sahifa sarlavhasini brauzer yorlig'ida ko'rsatish uchun qaysi teg ishlatiladi?",o:["<title>","<h1>","<header>","<name>"],a:0},
+      {q:"Tashqi CSS faylini ulash uchun qaysi teg ishlatiladi?",o:["<link>","<style>","<css>","<stylesheet>"],a:0},
+      {q:"Tashqi JS faylini ulash uchun qaysi teg ishlatiladi?",o:["<script>","<javascript>","<js>","<code>"],a:0},
+      {q:"<div> tegi qanday element?",o:["Blok element","Inline element","Void element","Meta element"],a:0},
+      {q:"<span> tegi qanday element?",o:["Inline element","Blok element","Void element","Table element"],a:0},
+      {q:"HTML-da bo'sh joy (whitespace) qanday yoziladi?",o:["&nbsp;","&space;","&ws;"," "],a:0},
+      {q:"Sahifani boshqa sahifaga havola qilishda target='_blank' nima qiladi?",o:["Yangi oynada ochadi","Shu oynada ochadi","Yuklab oladi","Yopadi"],a:0},
+      {q:"<strong> tegining semantik ma'nosi nima?",o:["Muhim matn","Qalin matn","Kursiv matn","Katta matn"],a:0},
+      {q:"<em> tegining semantik ma'nosi nima?",o:["Urg'u berilgan matn","Kursiv matn","Muhim matn","Kichik matn"],a:0},
+      {q:"HTML-da jadval birlashtirishda colspan atributi nimani bildiradi?",o:["Ustunlarni birlashtirish","Qatorlarni birlashtirish","Rangni o'zgartirish","Kenglikni belgilash"],a:0},
+      {q:"rowspan atributi nimani bildiradi?",o:["Qatorlarni birlashtirish","Ustunlarni birlashtirish","Qatorni o'chirish","Kenglikni belgilash"],a:0},
+      {q:"<meta charset='UTF-8'> nima uchun ishlatiladi?",o:["Belgilar kodlashini belgilash","Sahifa sarlavhasi","Kalit so'zlar","Muallif"],a:0},
+      {q:"HTML-da input type='email' nima qiladi?",o:["Email formatini tekshiradi","Emailga yuboradi","Mayl ochadi","Spamdan himoya qiladi"],a:0},
+      {q:"input type='password' nimani qiladi?",o:["Matnni yashiradi","Parolni tekshiradi","Kriptolaydi","Saqlaydi"],a:0},
+      {q:"input type='checkbox' nima?",o:["Belgilash katakchasi","Radio tugma","Tanlov ro'yxati","Matn maydoni"],a:0},
+      {q:"input type='radio' nima?",o:["Faqat bittasini tanlash imkonini beradi","Ko'p tanlash imkonini beradi","Audio o'ynaydi","Raqam kiritadi"],a:0},
+      {q:"<select> tegi nima uchun?",o:["Ochiladigan ro'yxat uchun","Jadval tanlash uchun","Rasm tanlash uchun","Rang tanlash uchun"],a:0},
+      {q:"<option> tegi <select> ichida nima uchun ishlatiladi?",o:["Ro'yxat elementini belgilash","Sarlavha qo'shish","Guruh yaratish","Ajratgich qo'yish"],a:0},
+      {q:"HTML-da ordered list elementlari default qanday raqamlanadi?",o:["1, 2, 3, ...","a, b, c, ...","i, ii, iii, ...","*"],a:0},
+      {q:"Unordered list elementlari default qanday belgi bilan ko'rsatiladi?",o:["Nuqta (bullet)","Raqam","Harf","Strelka"],a:0},
+      {q:"HTML-da maxlength atributi nimani cheklaydi?",o:["Input kiritilishi mumkin bo'lgan belgilar sonini","Elementning kengligini","So'zlar sonini","Satrlar sonini"],a:0},
+      {q:"<label> tegi nima uchun ishlatiladi?",o:["Input elementiga yorliq qo'shish","Sahifaga matn qo'shish","Tugma yaratish","Sarlavha qo'yish"],a:0},
+      {q:"placeholder atributi nima qiladi?",o:["Input bo'sh bo'lganda ko'rinadigan maslahat matnini ko'rsatadi","Qiymat saqlaydi","Matn rangini o'zgartiradi","Tegilishni bloklaydi"],a:0},
+      {q:"required atributi nimani ta'minlaydi?",o:["Maydonni to'ldirish majburiyligini","Matn formatini","Raqamlar kiritilishini","Tasdiqlash tugmachasini"],a:0},
+      {q:"<fieldset> tegi nima uchun ishlatiladi?",o:["Form elementlarini guruhlash","Jadval yaratish","Ro'yxat qilish","Sarlavha qo'yish"],a:0},
+      {q:"<legend> tegi nima uchun ishlatiladi?",o:["Fieldset sarlavhasini berish","Jadval sarlavhasi","Rasm tavsifi","Ro'yxat nomi"],a:0},
+      {q:"<iframe> tegi nima uchun ishlatiladi?",o:["Boshqa sahifani ichiga joylashtirish","Rasm joylashtirish","Video o'ynash","Map ko'rsatish"],a:0},
+      {q:"<video> tegi qaysi HTML versiyasida qo'shildi?",o:["HTML5","HTML4","HTML3","HTML2"],a:0},
+      {q:"<audio> tegi nima uchun ishlatiladi?",o:["Audio faylni o'ynash","Musiqani yuklab olish","Ovozni yozish","Radio eshitish"],a:0},
+      {q:"<canvas> tegi nima uchun ishlatiladi?",o:["JavaScript orqali grafika chizish","Rasm joylashtirish","Video ko'rsatish","Animatsiya qilish"],a:0},
+      {q:"HTML-da id atributi qanday bo'lishi kerak?",o:["Sahifada noyob (unique)","Takrorlanishi mumkin","Raqamdan boshlanishi kerak","Katta harfda bo'lishi kerak"],a:0},
+      {q:"class atributi bir elementda nechta bo'lishi mumkin?",o:["Ko'p (bo'sh joy bilan ajratiladi)","Faqat bitta","Ikki tomonlama","Umuman bo'lmaydi"],a:0},
+      {q:"<nav> tegi nima uchun ishlatiladi?",o:["Navigatsiya havolalari uchun","Yangi paragraf","Asosiy kontent","Yon panel"],a:0},
+      {q:"<footer> tegi odatda nimani o'z ichiga oladi?",o:["Sahifa pastki qismi ma'lumotlari","Yuqori qism","Navigatsiya","Reklama"],a:0},
+      {q:"<header> tegi nima uchun?",o:["Sahifa yoki bo'lim yuqori qismi","Faqat <head> elementi","CSS fayli","Meta ma'lumotlar"],a:0},
+      {q:"<main> tegi nima uchun?",o:["Sahifaning asosiy kontenti","Navigatsiya","Yon panel","Reklama"],a:0},
+      {q:"<section> tegi nima uchun?",o:["Tematik bo'limlar uchun","Yon panel","Jadval","Ro'yxat"],a:0},
+      {q:"<article> tegi qachon ishlatiladi?",o:["Mustaqil, qayta ishlatiladigan kontent uchun","Jadval uchun","Ro'yxat uchun","Havola uchun"],a:0},
+      {q:"<aside> tegi nima uchun?",o:["Yordamchi/yon panel kontenti","Asosiy kontent","Navigatsiya","Sarlavha"],a:0},
+      {q:"<figure> va <figcaption> teglar nima uchun?",o:["Rasm va uning izohini birlashtirish","Video va ovoz","Jadval va izoh","Ro'yxat va sarlavha"],a:0},
+      {q:"<blockquote> tegi nima uchun?",o:["Uzun iqtibos uchun","Qisqa iqtibos","Kod namunasi","Izoh"],a:0},
+      {q:"<cite> tegi nima uchun?",o:["Asar yoki manba nomini bildirish","Muallif ismi","Sana","Sahifa raqami"],a:0},
+      {q:"<code> tegi nima uchun?",o:["Inline kod ko'rsatish","Katta kod bloki","CSS yozish","JS ishlatish"],a:0},
+      {q:"<pre> tegi nima qiladi?",o:["Oldindan formatlangan matn (bo'shliqlarni saqlaydi)","Qalin matn","Kursiv matn","Raqamli ro'yxat"],a:0},
+      {q:"<abbr> tegi nima uchun?",o:["Qisqartma yoki abbreviaturalar uchun","So'z o'chirish","Matnni kattalashtirish","Havola berish"],a:0},
+      {q:"<sup> tegi nima?",o:["Yuqori indeks (x²)","Pastki indeks","Katta harf","Kichik harf"],a:0},
+      {q:"<sub> tegi nima?",o:["Pastki indeks (H₂O)","Yuqori indeks","Kichik matn","Kursiv"],a:0},
+      {q:"<del> tegi nima ko'rsatadi?",o:["O'chirilgan matnni (chiziq bilan)","O'chiriladigan element","Yashirilgan matn","Rangli matn"],a:0},
+      {q:"<ins> tegi nima ko'rsatadi?",o:["Qo'shilgan matnni (tagiga chiziq)","O'chirilgan matn","Kursiv matn","Qalin matn"],a:0},
+      {q:"<mark> tegi nima qiladi?",o:["Matnni ta'kidlaydi (sariq fon)","Kursiv qiladi","Qalin qiladi","O'chiradi"],a:0},
+      {q:"<small> tegi nima?",o:["Kichik matn","Katta matn","Muhim matn","Yashirilgan matn"],a:0},
+      {q:"<map> va <area> teglar nima uchun?",o:["Rasm xaritasi (image map) yaratish","Google Maps","Geografik xarita","Jadval"],a:0},
+      {q:"download atributi nimaga xizmat qiladi?",o:["Havolani yuklab olish sifatida ochadi","Yangi oynada ochadi","Sahifani yangilaydi","Faylni o'chiradi"],a:0},
+      {q:"HTML-da tel:// protokoli nimada ishlatiladi?",o:["Telefon raqami havolasi","Email havola","SMS yuborish","FTP ulanish"],a:0},
+      {q:"mailto: protokoli nimada ishlatiladi?",o:["Email yozish havolasi","Telefon havolasi","Web havolasi","Fayl havolasi"],a:0},
+      {q:"<details> va <summary> teglar nima uchun?",o:["Yig'iladigan/ochiluvchi kontent uchun","Tavsif ro'yxati","Jadval guruhi","Navigatsiya"],a:0},
+      {q:"<progress> tegi nima ko'rsatadi?",o:["Progress bar (jarayon ko'rsatkichi)","Foiz","Raqam","Vaqt"],a:0},
+      {q:"<meter> tegi nima uchun?",o:["O'lchov qiymati (masalan, yoqilg'i)","Harorat","Og'irlik","Vaqt"],a:0},
+      {q:"<time> tegi nima uchun?",o:["Machinadagi sana/vaqt ma'lumoti","Soat ko'rsatish","Taymer","Sanalash"],a:0},
+      {q:"<wbr> tegi nima qiladi?",o:["So'z ichida ixtiyoriy qator uzilishi","So'rz bo'lish","Yangi qator","Bo'sh joy"],a:0},
+      {q:"<bdi> tegi nima qiladi?",o:["Matn yo'nalishini izolyatsiya qiladi","Qalin qiladi","Kursiv qiladi","O'chiradi"],a:0},
+      {q:"HTML-da tabindex='0' nima qiladi?",o:["Elementni klaviatura fokusiga qo'shadi","Uni o'chiradi","Tartibini o'zgartiradi","Rangini o'zgartiradi"],a:0},
+      {q:"autofocus atributi nima qiladi?",o:["Sahifa yuklanganida fokusni o'sha elementga qo'yadi","Formni yuboradi","Elementni kattalashtiradi","Animatsiya qiladi"],a:0},
+      {q:"readonly atributi input da nima qiladi?",o:["Foydalanuvchi o'zgartira olmaydi, lekin ko'ra oladi","Elementni yashiradi","Formni bloklaydi","Belgilar sonini cheklaydi"],a:0},
+      {q:"disabled atributi nima qiladi?",o:["Elementni faolsizlantiradi","Yashiradi","O'chiradi","Fokusni olib ketadi"],a:0},
+      {q:"<noscript> tegi qachon ko'rinadi?",o:["JavaScript o'chirilganda","Sahifa to'liq yuklanganida","Xato bo'lganda","Internet yo'qligida"],a:0},
+      {q:"HTML-da data-* atributlari nima uchun?",o:["Maxsus ma'lumotlarni elementlarda saqlash","CSS ulanish","JS chaqirish","SEO uchun"],a:0},
+      {q:"role atributi ARIA da nima qiladi?",o:["Elementning vazifasini ekran o'quvchilariga bildiradi","Rang beradi","Ko'rinishni o'zgartiradi","Animatsiya qo'shadi"],a:0},
+    ],
+    medium: [
+      {q:"HTML-da <form> ning method atributi qanday qiymatlar olishi mumkin?",o:["GET va POST","PUT va DELETE","SEND va RECEIVE","INPUT va OUTPUT"],a:0},
+      {q:"enctype='multipart/form-data' qachon ishlatiladi?",o:["Fayl yuklashda","Matn yuborishda","Rasm ko'rsatishda","Email yuborishda"],a:0},
+      {q:"<input type='hidden'> nima uchun?",o:["Ko'rinmas ma'lumot yuborish","Parolni yashirish","Elementni yashirish","Formni yashirish"],a:0},
+      {q:"action atributi formda nima qiladi?",o:["Form yuborilganda qaysi URL ga yuborishni belgilaydi","Formni tozalaydi","Formni saqlaydi","Tasdiqlaydi"],a:0},
+      {q:"<datalist> tegi nima uchun?",o:["Input uchun avtomatik takliflar ro'yxati","Jadval ma'lumotlari","O'rtacha ro'yxat","Tanlash ro'yxati"],a:0},
+      {q:"<input list='id'> va <datalist id='id'> qanday bog'lanadi?",o:["list atributi datalist id si bilan mos keladi","href orqali","src orqali","name orqali"],a:0},
+      {q:"pattern atributi nima qiladi?",o:["Regex pattern bilan tekshiradi","Matnni formatlaydi","Rangni belgilaydi","Uzunlikni cheklaydi"],a:0},
+      {q:"min va max atributlari qaysi input turlarida ishlaydi?",o:["number, range, date, time","text, email, password","checkbox, radio","file, color"],a:0},
+      {q:"step atributi number inputda nima qiladi?",o:["Qadamini belgilaydi","Minimal qiymatni","Maksimal qiymatni","Default qiymatni"],a:0},
+      {q:"<input type='range'> nima hosil qiladi?",o:["Slayder (slider)","Progress bar","Raqam maydoni","Variant tanlash"],a:0},
+      {q:"<input type='color'> nima hosil qiladi?",o:["Rang tanlash elementi","Matn rangi","Fon rangi","Chegarani rangi"],a:0},
+      {q:"<input type='date'> nima hosil qiladi?",o:["Sana tanlagich","Vaqt tanlagich","Taqvim","Taymer"],a:0},
+      {q:"<input type='file'> da multiple atributi nima qiladi?",o:["Bir nechta fayl tanlash imkonini beradi","Fayl turini belgilaydi","Hajmni cheklaydi","Yuklab oladi"],a:0},
+      {q:"accept atributi <input type='file'> da nima qiladi?",o:["Qabul qilinadigan fayl turlarini belgilaydi","Faylni saqlaydi","Fayl nomini belgilaydi","Fayl hajmini belgilaydi"],a:0},
+      {q:"novalidate atributi formda nima qiladi?",o:["Brauzer tekshiruvini o'chiradi","Formni yuboradi","Sahifani yangilaydi","Validatsiyani kuchaytirad"],a:0},
+      {q:"<output> tegi nima uchun?",o:["Hisoblash natijasini ko'rsatish","Form yuborish","Fayl chiqarish","Xato ko'rsatish"],a:0},
+      {q:"HTML5 da Semantic teglar nimaga xizmat qiladi?",o:["Ma'no beradi, SEO va accessibility ni yaxshilaydi","Dizaynni yaxshilaydi","Tezlikni oshiradi","Animatsiya qo'shadi"],a:0},
+      {q:"<thead>, <tbody>, <tfoot> teglar nima uchun?",o:["Jadval bo'limlarini semantik guruhlash","Jadvalni chiroylash","Jadval rang berish","Jadval animatsiya"],a:0},
+      {q:"<caption> tegi nima uchun?",o:["Jadvalga sarlavha berish","Jadval kataklarini birlashtirish","Rang berish","Bo'sh joy qo'yish"],a:0},
+      {q:"<colgroup> va <col> teglar nima uchun?",o:["Jadval ustunlariga stil berish","Ustun qo'shish","Ustun o'chirish","Ustun ko'rsatish"],a:0},
+      {q:"scope atributi <th> da nima qiladi?",o:["Sarlavha qaysi yo'nalishga tegishli ekanini bildiradi","Kenglikni belgilaydi","Rangni o'zgartiradi","Hizalanishni belgilaydi"],a:0},
+      {q:"<dl>, <dt>, <dd> teglar nima uchun?",o:["Tavsif ro'yxati (definition list)","Tartibli ro'yxat","Tartibsiz ro'yxat","Jadval"],a:0},
+      {q:"<ol start='5'> nima qiladi?",o:["Ro'yxatni 5 dan boshlaydi","5 ta elementni o'chiradi","5 ta element qo'shadi","5-elementdan ko'rsatadi"],a:0},
+      {q:"reversed atributida <ol> da nima qiladi?",o:["Ro'yxatni teskari tartibda raqamlaydi","Elementlarni teskari ko'rsatadi","O'chirib tashlaydi","Alifbo bo'yicha tartibleyd"],a:0},
+      {q:"<picture> tegi nima uchun?",o:["Turli qurilmalar uchun turli rasmlarni ko'rsatish","Rasm animatsiyasi","Rasm o'lchamini o'zgartirish","Rasm o'chirish"],a:0},
+      {q:"<source> tegi <picture> va <video> da nima uchun?",o:["Turli format/o'lchamdagi media manbalarini berish","Rasmni saqlash","Videoni yuklash","Ovozni uzatish"],a:0},
+      {q:"srcset atributi <img> da nima qiladi?",o:["Turli piksel zichliklariga mos rasmlarni belgilaydi","Rasmni o'zgartiradi","Rasmni kattalashtiradi","Rasmni optimallashtiradi"],a:0},
+      {q:"loading='lazy' atributi nima qiladi?",o:["Rasm foydalanuvchi yaqinlashganda yuklanadi","Tez yuklash","Sahifani yangilash","Yuklanishni to'xtatish"],a:0},
+      {q:"<template> tegi nima uchun?",o:["JS orqali keyin render qilinadigan HTML saqlash","CSS template","Forma template","Jadval template"],a:0},
+      {q:"<slot> tegi Web Components da nima qiladi?",o:["Tashqi kontent joylashishi mumkin bo'lgan joyni belgilaydi","Bo'sh joy qo'yish","Animatsiya nuqtasi","Ko'rsatish joyi"],a:0},
+      {q:"<dialog> tegi nima uchun?",o:["Modal dialog oynasi uchun","Muloqot ro'yxati","Ochiluvchi menyu","Popup reklama"],a:0},
+      {q:"<portal> tegi (eksperimental) nima qiladi?",o:["Boshqa sahifani preview sifatida ko'rsatadi","Portal yaratadi","Oyna ochadi","Sahifani kiritadi"],a:0},
+      {q:"tabindex='-1' nima qiladi?",o:["Elementni JS orqali fokuslanishi mumkin, lekin tab orqali yo'q","Tab tartibida birinchi qo'yadi","Fokusni olib tashlaydi","Fokusni bloklaydi"],a:0},
+      {q:"aria-label atributi nima uchun?",o:["Ekran o'quvchilari uchun element yorlig'ini beradi","Vizual yorliq","CSS klass","Animatsiya nomi"],a:0},
+      {q:"aria-hidden='true' nima qiladi?",o:["Elementni ekran o'quvchilaridan yashiradi","Vizual yashiradi","CSS display none qo'yadi","Fokusni o'chiradi"],a:0},
+      {q:"<base> tegi nima uchun?",o:["Barcha nisbiy URL lar uchun asosiy manzilni belgilaydi","Matn asosi","CSS asos","Default font"],a:0},
+      {q:"<link rel='canonical'> nima uchun?",o:["Takroriy kontent uchun asosiy URL ni belgilaydi","CSS fayl ulash","Favicon ulash","Manifest ulash"],a:0},
+      {q:"<link rel='preload'> nima uchun?",o:["Muhim resurslarni oldindan yuklash","CSS ulash","Font ulash","Script ulash"],a:0},
+      {q:"<link rel='prefetch'> nima uchun?",o:["Keyingi sahifa uchun resurslarni oldindan yuklash","Sahifani keshga olish","CSS keshlab yuklash","Muhim resurs"],a:0},
+      {q:"<script defer> nima qiladi?",o:["HTML yuklangandan keyin skriptni ishlatadi","Skriptni kechiktiradi","Skriptni bloklaydi","Async yuklaydi"],a:0},
+      {q:"<script async> nima qiladi?",o:["HTML yuklanish bilan parallel skript yuklanadi va darhol ishlaydi","HTML dan keyin ishlaydi","Bloklaydi","Kechiktirib ishlaydi"],a:0},
+      {q:"<meta name='viewport'> nima uchun?",o:["Mobil qurilmalarda ko'rinishni boshqarish","Meta kalit so'z","Meta tavsif","Tilni belgilash"],a:0},
+      {q:"<meta name='description'> nima uchun?",o:["Qidiruv tizimlariga sahifa tavsifini berish","Sahifa sarlavhasi","Muallif nomi","Kalit so'zlar"],a:0},
+      {q:"Open Graph meta teglari nima uchun?",o:["Ijtimoiy media ulashganida ko'rinadigan ma'lumot","Email ulashish","SMS ulashish","RSS feed"],a:0},
+      {q:"<link rel='icon'> nima uchun?",o:["Brauzer yorlig'i ikonkasini belgilaydi","Sahifa ikonkasi","Logo","Rasm"],a:0},
+      {q:"<meta http-equiv='refresh'> nima qiladi?",o:["Sahifani avtomatik yangilaydi yoki yo'naltiradi","HTTP headerlarni o'zgartiradi","Keshni tozalaydi","Cookie saqlaydi"],a:0},
+      {q:"<link rel='manifest'> nima uchun?",o:["PWA (Progressive Web App) manifest faylini ulash","PWA CSS","Ilovani ulash","Font manifest"],a:0},
+      {q:"<input type='search'> oddiy matn inputdan nima bilan farq qiladi?",o:["Tozalash tugmasi va semantik ma'no qo'shadi","Qidiruv qiladi","Google ochadi","Filtr qiladi"],a:0},
+      {q:"<input type='tel'> nima uchun?",o:["Telefon raqami uchun (mobilda maxsus klaviatura)","Telefonga qo'ngiroq","SMS yuborish","Telegram ochish"],a:0},
+      {q:"<input type='url'> nimani tekshiradi?",o:["URL format to'g'riligini tekshiradi","URL ochadi","Sahifani yuklaydi","Havolani tekshiradi"],a:0},
+      {q:"<input type='number'> da value qiymatini o'qish uchun qaysi xususiyat ishlatiladi?",o:["valueAsNumber","value","numValue","intValue"],a:0},
+      {q:"form atributi input da nima qiladi?",o:["Inputni form tashqarisida joylashsa ham formga bog'laydi","Formni to'ldiradi","Formni yuboradi","Formni tozalaydi"],a:0},
+      {q:"formaction atributi submit button da nima qiladi?",o:["Shu tugma uchun boshqa action URL belgilaydi","Formni to'ldiradi","Sahifani o'zgartiradi","Havolani belgilaydi"],a:0},
+      {q:"formenctype atributinin maqsadi nima?",o:["Submit tugmasi uchun encoding turini belgilaydi","Formni kodlaydi","Formni shifrlaydi","Xavfsiz yuboradi"],a:0},
+      {q:"HTML-da <script type='module'> nima beradi?",o:["ES6 modullarini ishlatish imkoni","Modul yuklash","Plugin ulash","Library ulash"],a:0},
+      {q:"<link rel='stylesheet' media='print'> nima uchun?",o:["Faqat chop qilishda qo'llaniladigan CSS","Printer uchun sahifa","PDF uchun CSS","Qog'oz uchun CSS"],a:0},
+      {q:"<meta name='theme-color'> nima qiladi?",o:["Mobil brauzer toolbar rangini belgilaydi","Sahifa fon rangi","Link rangi","Matn rangi"],a:0},
+      {q:"<meta name='robots'> nima uchun?",o:["Qidiruv roboti xatti-harakatini boshqarish","Robot yaratish","Botlardan himoya","Spam filtri"],a:0},
+      {q:"ping atributi <a> tegida nima qiladi?",o:["Havola bosilganda URL larga POST so'rov yuboradi","Ping tekshiradi","Havolani tekshiradi","Saytni tekshiradi"],a:0},
+      {q:"rel='noopener' nima uchun?",o:["window.opener ga kirishni bloklaydi (xavfsizlik)","Havola ochilishini bloklaydi","Skriptni bloklaydi","Kerakmas elementni o'chiradi"],a:0},
+      {q:"rel='noreferrer' nima uchun?",o:["Referrer ma'lumotini yashiradi","Havola ochilishini to'xtatadi","Sahifani anonim qiladi","Havolani o'chiradi"],a:0},
+      {q:"<input type='image'> nima hosil qiladi?",o:["Rasm shaklidagi submit tugmasi","Rasm kiritish","Rasm ko'rsatish","Rasm tanlash"],a:0},
+      {q:"wrap atributi <textarea> da nima qiladi?",o:["Matn qatorlarga qanday ko'rsatilishini va yuborilishini belgilaydi","Qutini o'rash","Matnni o'rash","Chegara qo'yish"],a:0},
+      {q:"<input> va <button> orasidagi asosiy farq nima?",o:["<button> ichiga HTML kontent qo'yish mumkin","<input> funktsional, <button> dekorativ","Farq yo'q","<button> faqat JS bilan ishlaydi"],a:0},
+      {q:"contenteditable atributi nima qiladi?",o:["Elementning kontentini tahrirlash imkonini beradi","CSS editable qiladi","Formga aylantiradi","Matnni tanlay oladi"],a:0},
+      {q:"spellcheck atributi nima qiladi?",o:["Imlo tekshiruvini yoqadi yoki o'chiradi","Grammatika tekshiradi","Til o'rnatadi","Avtoto'ldirish qo'shadi"],a:0},
+      {q:"translate atributi nima qiladi?",o:["Tarjima xizmatlarining elementni tarjima qilish-qilmasligini belgilaydi","Avtomatik tarjima","Til o'zgartirish","Lokalizatsiya"],a:0},
+      {q:"hidden atributi nima qiladi?",o:["Elementni yashiradi (display:none ga o'xshash)","Elementni o'chiradi","Skriptni yashiradi","Stilni o'chiradi"],a:0},
+      {q:"draggable atributi nima qiladi?",o:["Elementni sudrab-tashlash imkonini beradi","Animatsiya qo'shadi","Hover effekt","Transition qiladi"],a:0},
+      {q:"inert atributi nima qiladi? (HTML5.2+)",o:["Elementni va avlodlarini interaktivlikdan chiqaradi","Elementi to'xtatadi","Animatsiyani o'chiradi","Fokusni olib tashlaydi"],a:0},
+      {q:"popover atributi (2023+) nima uchun?",o:["Yangi HTML popover API si uchun popup yaratish","Tooltip qo'shish","Menyu yaratish","Dialog ochish"],a:0},
+      {q:"<input type='datetime-local'> nima hosil qiladi?",o:["Vaqt mintaqasiz sana va vaqt tanlash elementi","Vaqt tanlash","Sana tanlash","Taqvim"],a:0},
+      {q:"<input type='month'> nima hosil qiladi?",o:["Yil va oy tanlash elementi","Oylik to'lov","Sana tanlash","Vaqt tanlash"],a:0},
+      {q:"<input type='week'> nima hosil qiladi?",o:["Yil va hafta raqami tanlash elementi","Hafta jadvali","Ish jadvali","Taqvim"],a:0},
+      {q:"HTML-da <track> tegi nima uchun?",o:["Video/audio uchun subtitr va matn treklar qo'shish","Animatsiya treki","Musiqa treki","Ko'rsatish treki"],a:0},
+      {q:"kind atributi <track> da nima uchun?",o:["Trek turi (subtitles, captions, descriptions...) ni belgilaydi","Media turi","Fayl turi","Til turi"],a:0},
+      {q:"<video poster='img.jpg'> nima qiladi?",o:["Video yuklanayotganda ko'rinadigan rasm ko'rsatadi","Video thumbnailini o'zgartiradi","Video oldini yashiradi","Rasm video qiladi"],a:0},
+      {q:"loop atributi media elementlarda nima qiladi?",o:["Mediasni doimiy takrorlaydi","Bir marta o'ynaydi","Pauza qiladi","Tezlashradi"],a:0},
+      {q:"muted atributi media elementlarda nima qiladi?",o:["Ovozni o'chiradi","Videoni to'xtatadi","Hajmni kamaytiradi","Kanallarni o'chiradi"],a:0},
+      {q:"autoplay atributi media elementlarda qanday ishlaydi?",o:["Sahifa yuklanganida mediasni boshlay oladi (lekin ba'zan muted talab qilinadi)","Doim ishlaydi","Faqat bosilganda","Taqiqlangan"],a:0},
+      {q:"controls atributi media elementlarda nima ko'rsatadi?",o:["O'ynash, to'xtatish, hajm boshqaruvlarini","Faqat o'ynash tugmasi","Faqat hajm","Faqat fullscreen"],a:0},
+      {q:"preload atributi <video>/<audio> da nima qiladi?",o:["Sahifa yuklanishida mediasni oldindan yuklash darajasini belgilaydi","Mediasni yuklaydi","Keshga oladi","Optimizatsiya qiladi"],a:0},
+      {q:"<embed> tegi nima uchun?",o:["Tashqi kontent (plugin, video...) joylashtirish","Flash qo'shish","Rasm qo'shish","Musiqa qo'shish"],a:0},
+      {q:"<object> tegi nima uchun?",o:["Tashqi resurs yoki plugin joylashtirish","Ob'ekt yaratish","3D model","Java applet"],a:0},
+      {q:"<param> tegi nima uchun?",o:["<object> uchun parametrlarni belgilash","CSS parametrlari","Funktsiya parametri","DB parametri"],a:0},
+      {q:"<svg> tegi HTML ichida nima qiladi?",o:["Vektoral grafika joylashtirish","Rasm joylashtirish","Flash joylashtirish","3D joylashtirish"],a:0},
+      {q:"<math> tegi nima uchun?",o:["MathML matematik ifodalarni ko'rsatish","Hisoblash","Kalkulyator","Formula ko'rsatish"],a:0},
+      {q:"HTML-da lang atributi nima uchun?",o:["Sahifa tilini belgilaydi (accessibility va SEO)","Tarjima qiladi","Til o'rnatadi","Lug'at yuklaydi"],a:0},
+      {q:"dir atributi nima qiladi?",o:["Matn yo'nalishini belgilaydi (ltr, rtl, auto)","Papkaga yo'naltiradi","Navigatsiya qiladi","Sahifani aylantiradi"],a:0},
+      {q:"<bdo> tegi nima qiladi?",o:["Matn yo'nalishini majburan o'zgartiradi","Qalin qiladi","O'chiradi","Kursiv qiladi"],a:0},
+      {q:"accesskey atributi nima uchun?",o:["Elementni klaviatura yorliq tugmasi bilan faollashtirish","Kalit berish","Paroli berish","Kirish imkoni"],a:0},
+      {q:"contextmenu atributi (eskirgan) nima uchun edi?",o:["O'ng tugma menyusini belgilash","Kontext ma'lumot","Popup menyu","Maxsus menyu"],a:0},
+      {q:"<keygen> tegi (eskirgan) nima uchun edi?",o:["Kriptografik kalit juftlari generatsiyasi","Kalit saqlash","Parol generatsiyasi","Token yaratish"],a:0},
+      {q:"<command> tegi (eskirgan) nima uchun edi?",o:["Buyruq elementi uchun","Terminal buyruq","OS buyruq","Skript buyruq"],a:0},
+      {q:"HTML5 da qaysi teg Adobe Flash o'rniga video uchun ishlatiladi?",o:["<video>","<flash>","<media>","<player>"],a:0},
+      {q:"<ruby>, <rt>, <rp> teglar nima uchun?",o:["Osiyo tillarida izoh belgilarini (ruby annotation) ko'rsatish","Qimmatbaho tosh","Rang","Bezak"],a:0},
+      {q:"reversed atributi ordered list da default qanday raqamlaydi?",o:["Oxirgi raqamdan kamayib boradi","Katta raqamdan boshlaydi","Alifbo bo'yicha","Teskari alifbo"],a:0},
+      {q:"HTML-da is atributi nima uchun?",o:["Moslashtirilgan built-in elementlarni (customized built-in elements) belgilash","ID berish","Klass berish","Rol berish"],a:0},
+      {q:"<link rel='alternate'> nima uchun?",o:["Sahifaning muqobil versiyasini (til, format) ko'rsatish","Muqobil stil","Muqobil skript","Muqobil meta"],a:0},
+    ],
+    hard: [
+      {q:"HTML Constraint Validation API da checkValidity() metodi nima qaytaradi?",o:["Boolean — validmi yoki yo'qmi","Xato matni","Elementni","Void"],a:0},
+      {q:"setCustomValidity() metodi nima qiladi?",o:["Maxsus validatsiya xabarini o'rnatadi","Input qiymatini belgilaydi","Elementni tekshiradi","Formni yuboradi"],a:0},
+      {q:"validity ob'ektining valueMissing xususiyati nima?",o:["required maydon bo'sh bo'lsa true","Qiymat noto'g'ri bo'lsa","Qiymat yo'q bo'lsa","Noto'g'ri format"],a:0},
+      {q:"<input> da validity.typeMismatch nima bildiradi?",o:["Qiymat type ga mos kelmaydi (masalan, email formatida emas)","Tur noto'g'ri","Kiritish xatosi","Moslik yo'q"],a:0},
+      {q:"HTML-da mutation observer nima qiladi?",o:["DOM o'zgarishlarini kuzatadi","Mutatsiyani to'xtatadi","Elementni o'zgartiradi","Sahifani yangilaydi"],a:0},
+      {q:"Intersection Observer API nima uchun?",o:["Element viewport bilan kesishishini kuzatish","Elementlar orasidagi masofa","Z-index tekshirish","Overlap aniqlash"],a:0},
+      {q:"ResizeObserver API nima qiladi?",o:["Element o'lchami o'zgarganda callback chaqiradi","Oyna o'lchamini kuzatadi","CSS resize kuzatadi","Scroll kuzatadi"],a:0},
+      {q:"Shadow DOM nima?",o:["Asosiy DOM dan izolyatsiya qilingan DOM daraxti","DOM ning soyasi","Yashirilgan DOM","Qo'shimcha DOM"],a:0},
+      {q:"Shadow DOM da <slot> elementining asosiy maqsadi nima?",o:["Tashqi kontent joylashishi uchun placeholder","Yashirin element","Effekt uchun","Animatsiya uchun"],a:0},
+      {q:"Custom Elements API da connectedCallback nima?",o:["Element DOM ga qo'shilganda chaqiriladi","Elementga ulanishda","Xususiyat o'zgarganda","Element yaratilganda"],a:0},
+      {q:"disconnectedCallback qachon chaqiriladi?",o:["Element DOM dan olinib tashlanganida","Ulanish uzilganda","Yangi sahifaga o'tganda","Element yashirilganda"],a:0},
+      {q:"attributeChangedCallback qachon chaqiriladi?",o:["Kuzatilayotgan atribut o'zgarganda","Har qanday atribut o'zgarganda","Faqat qo'shilganda","Faqat o'chirilganda"],a:0},
+      {q:"observedAttributes getter nima uchun?",o:["Qaysi atributlar kuzatilishini belgilaydi","Barcha atributlarni qaytaradi","Atributni ko'rsatadi","Atribut qiymatini oladi"],a:0},
+      {q:"HTML Modules (import type='html') nima uchun (eksperimental)?",o:["HTML fayllarini ES modul sifatida import qilish","HTML yozish","Modul ulash","Paket import"],a:0},
+      {q:"Declarative Shadow DOM (shadowrootmode) nima qiladi?",o:["Server-side da shadow DOM ni HTML ichida yaratish","Shadow DOM yoqish","Izolyatsiya yoqish","Stil ajratish"],a:0},
+      {q:"<template shadowrootmode='open'> va 'closed' farqi nima?",o:["'open' - JS orqali kirish mumkin, 'closed' - mumkin emas","Ochiq/yopiq ko'rinishi","Render rejimi","Yuklanish turi"],a:0},
+      {q:"HTML Portals eksperimental API nima muammo hal qiladi?",o:["Sahifani oldindan ko'rish va seamless navigatsiya","Boshqa portallarga ulanish","Iframe muammolari","SPA navigatsiya"],a:0},
+      {q:"<fencedframe> (eksperimental) nima uchun?",o:["Privacy-preserving embedded content (tracking ga qarshi iframe)","Xavfsiz iframe","Himoyalangan kontent","Shifrlangan frame"],a:0},
+      {q:"Content Security Policy (CSP) meta tegida qanday e'lon qilinadi?",o:["<meta http-equiv='Content-Security-Policy' content='...'>","<csp policy='...'>","<meta csp='...'>","<security policy='...'>"],a:0},
+      {q:"Subresource Integrity (integrity atributi) nima qiladi?",o:["Yuklanayotgan resurs hash bilan mos kelishini tekshiradi","Resurs xavfsizligini tekshiradi","SSL tekshiradi","Sertifikat tekshiradi"],a:0},
+      {q:"crossorigin atributi <script>/<link> da nima qiladi?",o:["CORS rejimini boshqaradi","Cross-origin sahifalarni bloklaydi","Xavfsizlikni yoqadi","HTTPS majburlaydi"],a:0},
+      {q:"rel='modulepreload' nima uchun?",o:["ES modullarini oldindan yuklash va parse qilish","Modul yuklash","Plugin preload","Script preload"],a:0},
+      {q:"<link rel='preconnect'> nima uchun?",o:["Domen bilan erta TCP/TLS ulanish o'rnatish","DNS so'rash","Sahifani yuklash","Server bilan ulanish"],a:0},
+      {q:"<link rel='dns-prefetch'> nima uchun?",o:["DNS so'rovini oldindan bajarish","Sahifani prefetch","Server prefetch","Domain tekshirish"],a:0},
+      {q:"<meta name='color-scheme'> nima qiladi?",o:["Qo'llab-quvvatlanadigan rang sxemalarini (light/dark) bildiradi","Rang o'rnatish","Dark mode qo'shish","Rang rejimi"],a:0},
+      {q:"autocomplete atributi qaysi qiymatlarni olishi mumkin?",o:["on, off, name, email, tel, address va boshqalar","true, false","yes, no","enable, disable"],a:0},
+      {q:"inputmode atributi nima uchun?",o:["Mobil klaviatura turini belgilaydi","Input turi","Kiritish rejimi","Klaviatura kengaytmasi"],a:0},
+      {q:"enterkeyhint atributi nima uchun?",o:["Mobil klaviaturadagi Enter tugmasini belgilaydi","Enter effekti","Form yuborish","Satr bo'lish"],a:0},
+      {q:"HTML Living Standard kim tomonidan qo'llab-quvvatlanadi?",o:["WHATWG","W3C","ISO","IEEE"],a:0},
+      {q:"<link rel='expect'> (eksperimental) nima uchun?",o:["Render-blocking resource sifatida belgilash va render-blocking bo'lishini belgilash","Resurs kutish","Loading kutish","Sahifa kutish"],a:0},
+      {q:"blocking='render' atributi nima qiladi?",o:["Resurs yuklanmaguncha render to'xtatiladi","Render bloklanadi","Sahifa to'xtatiladi","Script bloklanadi"],a:0},
+      {q:"fetchpriority atributi nima uchun?",o:["Resursni yuklash ustuvorligini belgilaydi (high/low/auto)","Tez yuklash","Server ustuvorlik","Kesh ustuvorlik"],a:0},
+      {q:"HTML-da ping atributi qaysi elementlarda ishlatiladi?",o:["<a> va <area> teglarida","Barcha teglarda","Faqat havolalarda","Faqat formlarda"],a:0},
+      {q:"<input list=''> va datalist da aria-* teglari qo'llanishida qanday muammo bo'lishi mumkin?",o:["Brauzerlar ariya rollarini har xil implement qiladi","Datalist aria ni qo'llab-quvvatlamaydi","aria ishlamaydi","Muammo yo'q"],a:0},
+      {q:"Nesting HTML-da (<style> ichida CSS nesting) nechinchi versiyadan qo'shildi?",o:["Bu CSS xususiyati, HTML versiyasiga bog'liq emas","HTML5.2","HTML6","HTML Living Standard 2023"],a:0},
+      {q:"<search> semantic elementi (2023+) nima uchun?",o:["Qidiruv funksiyasini belgilaydigan container element","Qidiruv tizimi","Input wrapper","Form wrapper"],a:0},
+      {q:"<h1> ning accessibility da best practice nima?",o:["Har sahifada faqat bitta <h1> bo'lishi kerak","Ko'plab <h1> bo'lishi mumkin","Ixtiyoriy","Faqat homepage da"],a:0},
+      {q:"ARIA landmark roles da role='banner' odatda qaysi elementga to'g'ri keladi?",o:["<header>","<nav>","<main>","<footer>"],a:0},
+      {q:"role='contentinfo' odatda qaysi elementga to'g'ri keladi?",o:["<footer>","<header>","<aside>","<main>"],a:0},
+      {q:"aria-live='assertive' va 'polite' farqi nima?",o:["assertive - darhol e'lon qiladi, polite - joriy o'qish tugagandan keyin","assertive - yuqori, polite - quyi","Farq yo'q","Tili farqi"],a:0},
+      {q:"aria-atomic='true' nima qiladi?",o:["Butun live region e'lon qilinishini ta'minlaydi","Elementni to'liq qiladi","Animatsiya atomik","Yuklanish birdaniga"],a:0},
+      {q:"aria-relevant atributi nima qiladi?",o:["Live region da qaysi o'zgarishlar e'lon qilinishini belgilaydi","Relevantlik o'rnatish","SEO relevantlik","Kontent relevantlik"],a:0},
+      {q:"aria-controls atributi nima uchun?",o:["Element qaysi boshqa elementni boshqarishini ko'rsatadi","Boshqarish paneli","CSS boshqarish","Animatsiya boshqarish"],a:0},
+      {q:"aria-describedby va aria-labelledby farqi nima?",o:["labelledby - asosiy yorliq, describedby - qo'shimcha tavsif","Farq yo'q","Ikkisi ham bir xil","Bitta element uchun biri"],a:0},
+      {q:"role='presentation' nima qiladi?",o:["Semantik ma'nosini olib tashlaydi (ekran o'quvchilardan yashiradi)","Ko'rinishini o'zgartiradi","Dizayn rolini beradi","Prezentatsiya yaratadi"],a:0},
+      {q:"HTML-da <table> accessibility uchun summary atributi (eskirgan) o'rniga nima ishlatiladi?",o:["<caption> va aria-describedby","aria-summary","table-summary","table-desc"],a:0},
+      {q:"<img> da <picture> ishlatishda default fallback nima?",o:["<picture> ichidagi <img> tegi","Birinchi <source>","Oxirgi <source>","alt matni"],a:0},
+      {q:"HTML-da importmap nima uchun?",o:["ES modul import nomlarini URL larga map qilish","Sahifa xaritasi","Modul ro'yxati","Import boshqarish"],a:0},
+      {q:"<script type='importmap'> qanday ishlatiladi?",o:["JSON formatida import nomlarini URL ga bog'laydi","Modullarni import qiladi","Skriptni import qiladi","Map yaratadi"],a:0},
+      {q:"HTTP/2 Server Push bilan <link rel='preload'> farqi nima?",o:["Preload - brauzer so'rashi, server push - server yuboradi","Farq yo'q","Preload tezroq","Server push eskirgan"],a:0},
+      {q:"<meta name='referrer'> nima qiladi?",o:["Referrer Policy ni belgilaydi","Referrer ko'rsatadi","Havola manbasini saqlaydi","Tracking o'rnatadi"],a:0},
+      {q:"rel='sponsored' va rel='ugc' havolalarda nima uchun?",o:["Google ga havola turi haqida ma'lumot berish (reklama, foydalanuvchi kontenti)","Sponsorlik uchun","UGC uchun","Nofollow qo'shimchasi"],a:0},
+      {q:"<script nomodule> nima uchun?",o:["ES modullarni qo'llamaydigan eski brauzerlarga fallback skript berish","Modulni o'chirish","Eski skript","Brauzer tekshirish"],a:0},
+      {q:"HTML-da <script type='speculationrules'> nima uchun? (Chrome 2022+)",o:["Oldindan yuklash/render (prefetch/prerender) qoidalarini belgilash","Spekulyatsiya o'yini","Sahifani bashorat qilish","A/B test"],a:0},
+      {q:"<link rel='modulepreload' as='script'> imkoni beradi?",o:["ES modulni oldindan yuklash, parse va compile qilish","Modul preload","Script preload","Tez yuklash"],a:0},
+      {q:"inert atributining display:none dan asosiy farqi nima?",o:["inert - element ko'rinadi lekin interaktiv emas, none - yashiriladi","Farq yo'q","inert tezroq","none interaktiv"],a:0},
+      {q:"<dialog> elementida showModal() va show() metodlari farqi nima?",o:["showModal - modal (backdrop bilan, focus trap), show - modalsiz","Farq yo'q","showModal tezroq","show kattaroq"],a:0},
+      {q:"<dialog> elementida ::backdrop pseudo-element nima uchun?",o:["Modal ortidagi overlay ni stillashtirish","Dialog foni","Sahifa fonini o'zgartirish","Blur effekti"],a:0},
+      {q:"HTML-da popover API da popovertarget atributi nima qiladi?",o:["Qaysi popover ni boshqarishni belgilaydi","Popover manzili","Trigger belgilaydi","Pozitsiya belgilaydi"],a:0},
+      {q:"popovertargetaction atributi qanday qiymatlar oladi?",o:["toggle, show, hide","open, close, toggle","show, hide, auto","true, false, toggle"],a:0},
+      {q:"<input type='checkbox'> da indeterminate holat qanday o'rnatiladi?",o:["Faqat JavaScript orqali (element.indeterminate = true)","indeterminate atributi bilan","CSS orqali","checked='indeterminate' bilan"],a:0},
+      {q:"HTML-da <link rel='pingback'> nima uchun?",o:["Pingback URL ni belgilaydi (blog mention bildirish)","Ping test","Server ping","Monitoring"],a:0},
+      {q:"<meta property='og:type'> nima uchun?",o:["Open Graph kontenti turini belgilaydi (website, article...)","Meta property turi","Sahifa turi","Kontent turi"],a:0},
+      {q:"<link rel='search'> nima uchun?",o:["OpenSearch tavsif faylini ko'rsatadi","Qidiruv sahifasi","Qidiruv motori","Sahifani izlash"],a:0},
+      {q:"<link rel='author'> nima uchun?",o:["Muallif sahifasiga havola","Muallif ma'lumotlari","Copyright","Litsenziya"],a:0},
+      {q:"<link rel='license'> nima uchun?",o:["Kontent litsenziyasiga havola","Dastur litsenziyasi","Copyright","Foydalanish shartlari"],a:0},
+      {q:"HTML-da <head> da skript yuklanish tartibini to'g'ri ketma-ketligini belgilang: oddiy vs defer vs async",o:["oddiy: bloklaydi; defer: HTML keyin; async: yuklanishi bilan darhol","defer: bloklaydi; oddiy: keyin; async: parallel","Uchala bir xil","async: keyin; defer: darhol"],a:0},
+      {q:"Render-blocking resources nima?",o:["CSS va sinxron skriptlar sahifa render bo'lishini to'xtatadi","Katta rasmlar","Og'ir HTML","Murakkab jadvallar"],a:0},
+      {q:"Critical Rendering Path (CRP) da HTML parse bloklanganda nima bo'ladi?",o:["DOM qurilishi to'xtatiladi","CSS yuklash to'xtatiladi","JS ishlaydi","Render davom etadi"],a:0},
+      {q:"<link rel='preload' as='font' crossorigin> da crossorigin nima uchun majburiy?",o:["Fontlar CORS so'rovlari bilan yuklanadi, aksi holda ikki marta yuklanadi","Xavfsizlik uchun","HTTPS uchun","Brauzer uchun"],a:0},
+      {q:"HTML-da tabindex qiymatlari uchun best practice nima?",o:["Faqat 0 va -1 ishlatish, musbat qiymatlardan qochish","1 dan boshlab raqamlash","Barcha elementlarda belgilash","Faqat -1 ishlatish"],a:0},
+      {q:"<canvas> va SVG orasidagi asosiy farq nima?",o:["Canvas - pikselga asoslangan (raster), SVG - vektoral (DOM elementlari)","Canvas vektoral, SVG pikselga asoslangan","Ikkalasi bir xil","Canvas tezroq, SVG chiroyli"],a:0},
+      {q:"HTML-da Web Animations API (element.animate()) nima beradi?",o:["JS dan CSS animatsiyalari kabi animatsiyalarni imperativ yaratish","CSS animatsiya","Sahifa animatsiya","DOM animatsiya"],a:0},
+      {q:"<meta name='generator'> nima uchun?",o:["Sahifa qurilishi uchun ishlatiladigan dastur nomini bildiradi","Generator yaratish","Sahifa versiyasi","Build tool"],a:0},
+      {q:"HTML-da <link rel='stylesheet' blocking='render'> qo'shimcha effekti nima?",o:["Render explicitly bloklashni deklarativ ravishda belgilaydi","Stylesheet bloklash","CSS bloklash","Render to'xtatish"],a:0},
+      {q:"<meta charset='UTF-8'> teglari qayerda joylashishi kerak?",o:["<head> ning birinchi 1024 baytida, imkon qadar birinchi element"],a:0},
+      {q:"HTML entities da &#x1F600; nima?",o:["Unicode hex kod bilan belgi (emoji 😀)","HTML klass","Maxsus simvol kodi","CSS unicode"],a:0},
+      {q:"rel='noopener noreferrer' birlashtirilganda nima qo'shimcha himoya beradi?",o:["Eski brauzerlar uchun ham noopener effektini beradi","Ikki karra himoya","Kuchli HTTPS","Ikki xil siyosat"],a:0},
+      {q:"<html lang='uz-Latn-UZ'> bu nima?",o:["BCP 47 language tag: til-yozuv-hudud formati","Faqat til kodi","Hudud kodi","Font kodi"],a:0},
+      {q:"<link rel='webmention'> nima uchun?",o:["Webmention endpoint ni belgilaydi (indieweb protokoli)","Web eslatma","Sahifa mention","Ping URL"],a:0},
+      {q:"HTML-da loading atributi <iframe> da qanday ishlaydi?",o:["lazy - viewport ga yaqinlashganda yuklanadi, eager - darhol","Bir xil ishlaydi","iframe loading yo'q","Faqat rasm uchun"],a:0},
+      {q:"<link rel='me'> nima uchun?",o:["Muallif identifikatsiyasi (indieweb rel-me)","Sahifa egasi","Profil havolasi","Shaxsiy sahifa"],a:0},
+      {q:"HTML-da Element.closest() metodi nima qiladi?",o:["Ota elementlar zanjirida selectorga mos birinchisini topadi","Eng yaqin elementni topadi","Qo'shni elementni topadi","Keyingi elementni topadi"],a:0},
+      {q:"<dialog> elementini ESC tugmasi boshqaruvi qanday?",o:["Modal dialogni ESC bilan yopish brauzer tomonidan avtomatik boshqariladi","JS kerak","CSS kerak","Event kerak"],a:0},
+      {q:"HTML-da Paint Holding nima? (Chrome)",o:["Sahifa navigatsiyasida eski sahifani yangi yuklanguncha ko'rsatish","Flash of unstyled content","Layout shift","Render blok"],a:0},
+      {q:"<meta name='format-detection'> nima qiladi?",o:["iOS dagi avtomatik telefon/sana/manzil aniqlashni boshqaradi","Format belgilash","Data aniqlash","Mobil format"],a:0},
+      {q:"aria-roledescription nima uchun?",o:["Element roli uchun maxsus tavsifiy matn beradi (screen reader uchun)","Rol tavsifi","Aria text","Rol nomi"],a:0},
+      {q:"<link rel='privacy-policy'> va rel='terms-of-service'> nima uchun?",o:["Sahifaning maxfiylik va foydalanish shartlari sahifasiga semantik havola","Hujjat havolasi","Yuridik havola","Sahifa havolasi"],a:0},
+    ]
+  },
+  css: {
+    easy: [
+      {q:"CSS qanday so'zning qisqartmasi?",o:["Cascading Style Sheets","Creative Style System","Color Style Sheet","Computer Style Syntax"],a:0},
+      {q:"CSS-da rang berish uchun qaysi xususiyat ishlatiladi?",o:["color","text-color","font-color","foreground"],a:0},
+      {q:"Fon rangi uchun qaysi xususiyat?",o:["background-color","bg-color","back-color","fill"],a:0},
+      {q:"Shrift o'lchami uchun qaysi xususiyat?",o:["font-size","text-size","size","font-height"],a:0},
+      {q:"Shrift oilasi (family) uchun qaysi xususiyat?",o:["font-family","font-type","text-font","typeface"],a:0},
+      {q:"Matnni qalin qilish uchun qaysi xususiyat?",o:["font-weight: bold","font-bold: true","text-bold: yes","bold: true"],a:0},
+      {q:"Matnni kursiv qilish uchun qaysi xususiyat?",o:["font-style: italic","text-style: italic","font-italic: yes","italic: true"],a:0},
+      {q:"Matnni tagiga chizish uchun qaysi xususiyat?",o:["text-decoration: underline","underline: yes","text-underline: true","border-bottom: underline"],a:0},
+      {q:"Elementning kengligini belgilash uchun qaysi xususiyat?",o:["width","size","w","extent"],a:0},
+      {q:"Elementning balandligini belgilash uchun qaysi xususiyat?",o:["height","h","size","extent"],a:0},
+      {q:"Tashqi bo'shliq (element atrofida) uchun qaysi xususiyat?",o:["margin","padding","border","spacing"],a:0},
+      {q:"Ichki bo'shliq (element ichida) uchun qaysi xususiyat?",o:["padding","margin","border","inner-space"],a:0},
+      {q:"Chegara (border) uchun qaysi xususiyat?",o:["border","outline","frame","edge"],a:0},
+      {q:"Elementni yashirish uchun qaysi xususiyat ishlatiladi?",o:["display: none","visible: false","hidden: true","show: no"],a:0},
+      {q:"Elementni ko'rinmas qilish (lekin joy egallashini saqlab) uchun qaysi xususiyat?",o:["visibility: hidden","display: none","opacity: 0","show: hidden"],a:0},
+      {q:"Matnni markazga hizalash uchun qaysi xususiyat?",o:["text-align: center","align: center","margin: auto","text-center: yes"],a:0},
+      {q:"CSS-da raxbar belgisi (#) nimani tanlaydi?",o:["ID selectorni","Klass selectorni","Element selectorni","Wildcard selectorni"],a:0},
+      {q:"Nuqta (.) belgisi CSS-da nimani tanlaydi?",o:["Klass selectorni","ID selectorni","Element selectorni","Pseudo-klass"],a:0},
+      {q:"Yulduzcha (*) CSS-da nimani bildiradi?",o:["Barcha elementlarni (universal selector)","Muhim qiymat","Izoh","Regex"],a:0},
+      {q:"CSS-da rang qanday usullarda berilishi mumkin?",o:["Nom, hex, rgb, rgba, hsl","Faqat nom","Faqat hex","Faqat raqam"],a:0},
+      {q:"border-radius xususiyati nima qiladi?",o:["Elementning burchaklarini yumaloq qiladi","Elementni aylantiradi","Chegara rangini o'zgartiradi","Elementni kichraytiradi"],a:0},
+      {q:"opacity: 0.5 nima qiladi?",o:["Elementni 50% shaffof qiladi","Elementni 50% kichraytiradi","Rangni 50% qoralashtiradi","Elementni 50% siljitadi"],a:0},
+      {q:"cursor: pointer nima qiladi?",o:["Kursor qo'l shakliga aylanadi","Kursor yo'qoladi","Kursor kichrayadi","Kursor o'zgaradi"],a:0},
+      {q:"list-style: none nima qiladi?",o:["Ro'yxat belgilarini olib tashlaydi","Ro'yxatni yashiradi","Ro'yxatni o'chiradi","Ro'yxat formatini o'zgartiradi"],a:0},
+      {q:"text-transform: uppercase nima qiladi?",o:["Barcha harflarni katta qiladi","Birinchi harfni katta qiladi","Kichik harfga aylantiradi","Sarlavha qiladi"],a:0},
+      {q:"text-transform: capitalize nima qiladi?",o:["Har so'zning birinchi harfini katta qiladi","Barcha harflarni katta qiladi","Kichik harfga aylantiradi","Birinchi so'zni katta qiladi"],a:0},
+      {q:"letter-spacing xususiyati nima qiladi?",o:["Harflar orasidagi masofani o'zgartiradi","So'zlar orasidagi masofani","Satrlar orasidagi masofani","Paragraflar orasidagi masofani"],a:0},
+      {q:"line-height xususiyati nima qiladi?",o:["Satr balandligini (satrlar orasidagi masofani) o'zgartiradi","Matn balandligini","Font balandligini","Elementning balandligini"],a:0},
+      {q:"word-spacing xususiyati nima qiladi?",o:["So'zlar orasidagi masofani o'zgartiradi","Harflar orasidagi masofani","Satrlar orasidagi masofani","Paragraflar orasidagi"],a:0},
+      {q:"CSS-da yozuvni o'ng tomondan chapga hizalash uchun?",o:["text-align: right","text-right: yes","align: right","float: right"],a:0},
+      {q:"Matn ikkala tomondan tekis (justify) uchun?",o:["text-align: justify","text-spread: even","align: justify","justify: yes"],a:0},
+      {q:"background-image xususiyati qanday URL ishlatadi?",o:["background-image: url('rasmim.jpg')","background: image('...')","bg-img: url(...)","image: url(...)"],a:0},
+      {q:"background-size: cover nima qiladi?",o:["Rasm konteynerini to'liq qoplaydi (kesmaydi)","Rasmni asl o'lchamda ko'rsatadi","Rasmni uzaytirib to'ldiradi","Rasmni markazga qo'yadi"],a:0},
+      {q:"background-repeat: no-repeat nima qiladi?",o:["Rasmni faqat bir marta ko'rsatadi","Rasmni takrorlaydi","Rasmni aylantiradi","Rasmni yashiradi"],a:0},
+      {q:"float: left nima qiladi?",o:["Elementni chapga suzadi, kontent atrofida aylanadi","Elementni chapga qo'yadi","Elementni fixed qiladi","Elementni chapga siljitadi"],a:0},
+      {q:"clear: both nima qiladi?",o:["Float elementlarni tozalaydi, element pastga tushadi","Barcha stillarni tozalaydi","Flotni o'chiradi","Elementni markazga qo'yadi"],a:0},
+      {q:"overflow: hidden nima qiladi?",o:["Toshib chiqqan kontentni yashiradi","Kontentni o'chiradi","Scrollni olib tashlaydi","Elementni qisqartiradi"],a:0},
+      {q:"overflow: scroll nima qiladi?",o:["Doim scroll bar ko'rsatadi","Faqat kerak bo'lganda scroll","Kontentni scroll bilan yashiradi","Elementni scroll qiladi"],a:0},
+      {q:"overflow: auto nima qiladi?",o:["Kerak bo'lganda avtomatik scroll bar qo'shadi","Doim scroll bar","Hech qachon scroll","Kontentni kesadi"],a:0},
+      {q:"position: static nima?",o:["Default pozitsiya, normal oqimda","O'rnini o'zgartiradi","Fixed qiladi","Relative qiladi"],a:0},
+      {q:"position: relative nima qiladi?",o:["Normal oqimda qoladi, top/left bilan siljitilishi mumkin","Butunlay siljitadi","Fixed qiladi","Parent ga bog'laydi"],a:0},
+      {q:"position: absolute nima qiladi?",o:["Normal oqimdan chiqadi, eng yaqin positioned parent ga bog'lanadi","Absolute pozitsiyada qoladi","Sahifada saqlaydi","Ekran burchagiga qo'yadi"],a:0},
+      {q:"position: fixed nima qiladi?",o:["Viewport ga nisbatan fixed, scroll bilan harakatlanmaydi","Sahifada fixed","Parent ga fixed","Oynada fixed"],a:0},
+      {q:"position: sticky nima qiladi?",o:["Scroll qilinayotganda belgilangan joyda 'yopishib' qoladi","Doim fixed","Doim relative","Relative va absolute aralashmasi"],a:0},
+      {q:"z-index xususiyati nima qiladi?",o:["Elementlarning qatlam tartibini (oldinda/orqada) belgilaydi","Element hajmini","Z o'qi bo'yicha siljitish","3D effekt"],a:0},
+      {q:"CSS-da em birligi nima?",o:["Hozirgi elementning font-size ga nisbatan","Ekran o'lchami","Ota element o'lchami","Piksel"],a:0},
+      {q:"rem birligi nima?",o:["Root (html) elementning font-size ga nisbatan","Hozirgi elementning font-size","Ekran kengligi","Piksel"],a:0},
+      {q:"vh birligi nima?",o:["Viewport balandligining 1%","Piksel","Viewport kengligi","Relative o'lcham"],a:0},
+      {q:"vw birligi nima?",o:["Viewport kengligining 1%","Piksel","Viewport balandligi","Relative o'lcham"],a:0},
+      {q:"% birligi nimaga nisbatan hisoblanadi?",o:["Ota elementning o'lchamiga nisbatan (asosan)","Ekran o'lchamiga","Hujjat o'lchamiga","Font o'lchamiga"],a:0},
+      {q:"CSS-da border: 1px solid red qanday shorthand?",o:["Kenglik, stil, rang birgalikda","Faqat rang","Faqat kenglik","Faqat stil"],a:0},
+      {q:"margin: 10px 20px shorthand nima bildiradi?",o:["Yuqori/pastda 10px, chap/o'ngda 20px","Barcha tomonlarda 10px","Chap/o'ngda 10px, yuqori/pastda 20px","Faqat 2 tomonga"],a:0},
+      {q:"margin: 10px 20px 30px shorthand nima bildiradi?",o:["Yuqori 10px, chap/o'ng 20px, pastda 30px","Teng taqsimot","3 tomonga","Aralash"],a:0},
+      {q:"margin: 10px 20px 30px 40px nima bildiradi?",o:["Yuqori, o'ng, pastki, chap (soat mili yo'nalishi)","Chap, yuqori, o'ng, pastki","Tasodifiy tartib","4 tomonga teng"],a:0},
+      {q:"CSS-da :hover pseudo-class nima?",o:["Kursor ustiga kelganda","Bosilganda","Fokus olganda","Tanlanganda"],a:0},
+      {q:":focus pseudo-class nima?",o:["Element fokus olganida (masalan, input bosilganda)","Kursor ustida","Bosilganda","Tanlanganda"],a:0},
+      {q:":active pseudo-class nima?",o:["Element bosilayotganda","Kursor ustida","Fokus olganda","Tanlanganda"],a:0},
+      {q:":visited pseudo-class nima?",o:["Tashrif buyurilgan havola","Faol havola","Hozirgi havola","Yangi havola"],a:0},
+      {q:":checked pseudo-class nima?",o:["Belgilangan checkbox yoki radio input","Tekshirilgan input","Tasdiqlangan element","Fokus olganda"],a:0},
+      {q:"display: flex nima uchun?",o:["Flexbox layout uchun","Elementni ko'rsatish","Inline qilish","Float qilish"],a:0},
+      {q:"display: grid nima uchun?",o:["Grid layout uchun","Jadval yaratish","Tablo ko'rinish","Row-column layout"],a:0},
+      {q:"display: inline-block nima?",o:["Inline joylashadi, lekin blok xususiyatlari bor (kenglik/balandlik)","Blok element","Inline element","Float element"],a:0},
+      {q:"CSS-da transition xususiyati nima qiladi?",o:["Xususiyat o'zgarishini silliq animatsiya bilan ko'rsatadi","Elementni harakatlantiradi","Animatsiya qo'shadi","Effekt beradi"],a:0},
+      {q:"CSS-da animation xususiyati nima qiladi?",o:["Keyframe asosida animatsiya yaratadi","Transition qo'shadi","Elementni siljitadi","Effekt yaratadi"],a:0},
+      {q:"@keyframes nima uchun?",o:["Animatsiya bosqichlarini (from/to yoki %) belgilaydi","CSS klass yaratish","Animatsiya nomlash","Media query"],a:0},
+      {q:"box-sizing: border-box nima qiladi?",o:["Width/height padding va borderni ham o'z ichiga oladi","Quti hajmini belgilaydi","Border size qiladi","Padding qo'shadi"],a:0},
+      {q:"CSS-da :nth-child(2) nima tanlaydi?",o:["Ota elementning ikkinchi bolasini","2. klass elementni","Ikkinchi tur elementni","2-sahifa elementini"],a:0},
+      {q:"CSS-da !important nima qiladi?",o:["O'sha xususiyatga eng yuqori ustuvorlik beradi","Xususiyatni majburlaydi","Muhim deb belgilaydi","Xatolikdan saqlaydi"],a:0},
+      {q:"CSS-da comment (izoh) qanday yoziladi?",o:["/* izoh */","// izoh","# izoh","<!-- izoh -->"],a:0},
+      {q:"max-width xususiyati nima qiladi?",o:["Maksimal kenglikni cheklaydi","Minimal kenglikni belgilaydi","Kenglikni o'rnatadi","To'liq kenglikni qiladi"],a:0},
+      {q:"min-width xususiyati nima qiladi?",o:["Minimal kenglikni ta'minlaydi","Maksimal kenglikni","Kenglikni o'rnatadi","Kenglikni cheklaydi"],a:0},
+      {q:"CSS-da inherit qiymati nima qiladi?",o:["Ota elementdan qiymatni meros qilib oladi","Boshlang'ich qiymatga qaytadi","O'chiradi","Majburlaydi"],a:0},
+      {q:"CSS-da initial qiymati nima qiladi?",o:["Xususiyatni default boshlang'ich qiymatiga qaytaradi","Ota qiymatini oladi","O'chiradi","Reset qiladi"],a:0},
+      {q:"CSS-da unset qiymati nima qiladi?",o:["Inherited bo'lsa meros, bo'lmasa initial qiymatni oladi","O'chiradi","Reset qiladi","Null qiymat"],a:0},
+      {q:"CSS shorthand font xususiyatida majburiy qiymatlar qaysilar?",o:["font-size va font-family","font-weight va font-style","font-size va font-weight","Barcha qiymatlar"],a:0},
+      {q:"CSS-da border-style: dashed nima ko'rsatadi?",o:["Uzuq-uzuq chiziq","Nuqtali chiziq","To'liq chiziq","Ikki chiziq"],a:0},
+      {q:"outline xususiyati border dan qanday farq qiladi?",o:["Outline joy egallama aydi (layout ga ta'sir qilmaydi)","Outline faqat focus uchun","Outline transparent","Outline rounded"],a:0},
+      {q:"text-overflow: ellipsis nima qiladi?",o:["Toshib chiqqan matnni '...' bilan ko'rsatadi","Matnni o'chiradi","Matnni qisqartiradi","Scroll qo'shadi"],a:0},
+      {q:"white-space: nowrap nima qiladi?",o:["Matnning satrga bo'linishini oldini oladi","Bo'sh joylarni olib tashlaydi","Matnni bir satrda ko'rsatadi","Qator bo'lishiga ruxsat beradi"],a:0},
+      {q:"word-break: break-all nima qiladi?",o:["Har qanday belgi o'rtasida satr bo'lishiga ruxsat beradi","So'zlarni bo'lmaydi","Faqat bo'sh joyda bo'ladi","So'z ichida bo'lmaydi"],a:0},
+      {q:"CSS-da pointer-events: none nima qiladi?",o:["Element barcha sichqoncha eventlarini qabul qilmaydi","Kursor yo'qoladi","Event bloklaydi","Click bloklaydi"],a:0},
+      {q:"user-select: none nima qiladi?",o:["Foydalanuvchi matnni tanlay olmaydi","Element tanlanmaydi","Fokus olinmaydi","Copy bloklanadi"],a:0},
+      {q:"box-shadow xususiyati sintaksisi nima?",o:["x-offset y-offset blur spread color","color blur offset","x y color size","offset blur color"],a:0},
+      {q:"text-shadow xususiyati sintaksisi nima?",o:["x-offset y-offset blur color","color blur x y","x y color","blur color x y"],a:0},
+      {q:"CSS-da gradient nima?",o:["Bir rangdan ikkinchiga o'tish","Rang filtri","Rasm effekti","Rang qatlami"],a:0},
+      {q:"linear-gradient() va radial-gradient() farqi nima?",o:["linear - to'g'ri chiziq, radial - markazdan tarqaladi","linear - gorizontal, radial - vertikal","Farq yo'q","linear - tez, radial - sekin"],a:0},
+      {q:"CSS-da transform: rotate(45deg) nima qiladi?",o:["Elementni 45 daraja aylantiradi","45 pikselga siljitadi","45% kichraytiradi","Diagonal qiladi"],a:0},
+      {q:"transform: scale(1.5) nima qiladi?",o:["Elementni 1.5 marta kattalashtiradi","1.5 daraja aylantiradi","1.5 pikselga siljitadi","1.5x tezlashtiradi"],a:0},
+      {q:"transform: translate(50px, 100px) nima qiladi?",o:["Elementni x o'qi bo'yicha 50px, y o'qi bo'yicha 100px siljitadi","Elementni 50px kattalashtiradi","Elementni 50 daraja buradi","Markazga qo'yadi"],a:0},
+      {q:"CSS-da ::before pseudo-element nima uchun?",o:["Element oldiga kontent qo'shish","Birinchi elementni tanlash","Hover oldidan","Animatsiya oldin"],a:0},
+      {q:"::after pseudo-element nima uchun?",o:["Element oxiriga kontent qo'shish","Oxirgi elementni tanlash","Hover keyin","Animatsiya keyin"],a:0},
+      {q:"content xususiyati faqat qaysi elementlarda majburiy?",o:["::before va ::after pseudo-elementlarda","Barcha elementlarda","Input elementlarda","Custom elementlarda"],a:0},
+      {q:"@media query nima uchun?",o:["Turli qurilmalar uchun turli stillar qo'llash","Media fayllarni ulash","Sahifa mediasini o'zgartirish","Responsive font"],a:0},
+      {q:"@media (max-width: 768px) nima bildiradi?",o:["768px dan kichik qurilmalarga qo'llanadi","768px dan katta uchun","Aynan 768px","768px dan kam emas"],a:0},
+      {q:"@media (min-width: 768px) nima bildiradi?",o:["768px dan katta yoki teng qurilmalarga","768px dan kichik uchun","Aynan 768px","768px dan ko'p"],a:0},
+      {q:"CSS Specificity da eng yuqori ustuvorlik qaysi?",o:["inline style","ID selector","class selector","element selector"],a:0},
+      {q:"CSS-da Cascade nimani anglatadi?",o:["Bir nechta qoidalar qo'llanganda qaysi biri g'alaba qilishini aniqlaydi","Stillarning tushishi","Animatsiya effekti","Cascade function"],a:0},
+      {q:"CSS-da inherit, initial, unset, revert orasida revert nima qiladi?",o:["Brauzer boshlang'ich (UA stylesheet) qiymatiga qaytaradi","Ota qiymatini oladi","Default qiymat","Avvalgi qiymat"],a:0},
+      {q:"CSS-da ch birligi nima?",o:["'0' belgisining kengligi","Harf kengligi","Piksel","Font o'lchami"],a:0},
+    ],
+    medium: [
+      {q:"Flexbox da justify-content nima boshqaradi?",o:["Asosiy o'q bo'yicha hizalash","Kesma o'q bo'yicha hizalash","Elementlar o'lchamini","Yo'nalishni"],a:0},
+      {q:"align-items nima boshqaradi flexbox da?",o:["Kesma o'q bo'yicha hizalash (bitta qator)","Asosiy o'q bo'yicha hizalash","Elementlar o'lchamini","Yo'nalishni"],a:0},
+      {q:"flex-direction: row nima?",o:["Elementlar chapdan o'ngga joylashadi","Vertikal joylashadi","Teskari joylashadi","Aylanma joylashadi"],a:0},
+      {q:"flex-wrap: wrap nima qiladi?",o:["Elementlar sig'masa keyingi qatorga o'tadi","Elementlarni qisqartiradi","Elementlarni kengaytiradi","Elementlarni markazga qo'yadi"],a:0},
+      {q:"flex-grow: 1 nima qiladi?",o:["Element bo'sh joyni to'ldirish uchun kengayadi","Element kichrayadi","Element kattayadi","Element siqiladi"],a:0},
+      {q:"flex-shrink: 0 nima qiladi?",o:["Element siqilmaydi (kichraymaydi)","Element kengayadi","Element yashirinadi","Element o'chiriladi"],a:0},
+      {q:"flex-basis nima belgilaydi?",o:["Elementning boshlang'ich o'lchamini","Minimalni","Maksimalni","Joriy o'lchamni"],a:0},
+      {q:"align-self nima uchun?",o:["Bitta element uchun align-items ni bekor qilish","Barcha elementlarni hizalash","O'z-o'zini hizalash","Blokni hizalash"],a:0},
+      {q:"order xususiyati flexbox da nima qiladi?",o:["Elementning ko'rsatish tartibini o'zgartiradi","Elementni saralaydi","Elementni raqamlaydi","Tartibdan chiqaradi"],a:0},
+      {q:"justify-content: space-between nima?",o:["Birinchi va oxirgi elementlar chegaraga, oralari teng","Elementlar teng oraliq bilan","Elementlar markazda","Elementlar bir-biriga yaqin"],a:0},
+      {q:"justify-content: space-around nima?",o:["Har element atrofida teng bo'shliq","Faqat oralarda bo'shliq","Markazda to'plash","Yoyish"],a:0},
+      {q:"justify-content: space-evenly nima?",o:["Barcha oraliq (chegaralar ham) teng","Elementlar o'rtasida teng","Markazga","Bir tomonlama"],a:0},
+      {q:"CSS Grid da grid-template-columns: repeat(3, 1fr) nima?",o:["3 ta teng kenglikdagi ustun","3 ta 1px li ustun","3 ta fiksed ustun","3 ta auto ustun"],a:0},
+      {q:"fr birligi CSS Grid da nima?",o:["Mavjud joyning bir ulushi (fraction)","Font relative","Fixed relative","Flexible ratio"],a:0},
+      {q:"grid-gap (gap) xususiyati nima qiladi?",o:["Grid elementlari orasidagi masofani belgilaydi","Elementlarni joylaydi","Qatorlar sonini belgilaydi","Ustunlar sonini belgilaydi"],a:0},
+      {q:"grid-column: 1 / 3 nima bildiradi?",o:["1-chi ustun chizig'idan 3-chi ustun chizig'igacha (2 ustun)","1 va 3-chi ustunlar","3 ustun","Ustun 1 dan 3 gacha"],a:0},
+      {q:"grid-row: span 2 nima qiladi?",o:["Element 2 ta qatorni egallaydi","2-chi qatorga qo'yadi","2 qator o'tkazadi","2-chi qatordan boshlaydi"],a:0},
+      {q:"place-items shorthand nima uchun?",o:["align-items va justify-items ni birgalikda belgilash","Gap va align","Grid va flex","Row va column"],a:0},
+      {q:"auto-fill va auto-fit farqi CSS Grid da nima?",o:["auto-fill bo'sh ustunlar qoldiradi, auto-fit elementlarni kengaytiradi","Farq yo'q","auto-fill tezroq","auto-fit kichikroq"],a:0},
+      {q:"grid-template-areas nima uchun?",o:["Grid qismlarini nom bilan belgilash va joylash","Grid nomi berish","Grid strukturasi","Grid vizualizatsiya"],a:0},
+      {q:"CSS Variables (Custom Properties) qanday e'lon qilinadi?",o:["--variable-name: qiymat (: root yoki element ichida)","$variable: qiymat","@variable: qiymat","var: qiymat"],a:0},
+      {q:"CSS Variable qanday ishlatiladi?",o:["var(--variable-name)","$(variable)","#{variable}","@variable"],a:0},
+      {q:"CSS-da calc() funksiyasi nima qiladi?",o:["CSS xususiyatlari uchun hisoblash imkonini beradi","Kalkulyator ochadi","Pikselni hisoblaydi","Proporsiyani hisoblaydi"],a:0},
+      {q:"calc(100% - 80px) nima hisoblaydi?",o:["100% dan 80px ayiradi (turli birliklar bilan ishlash imkoni)","100 va 80 ni qo'shadi","80% qoladi","100 piksel"],a:0},
+      {q:"CSS-da clamp(min, preferred, max) nima?",o:["Qiymatni min va max orasida cheklaydi","Elementni qisqartiradi","3 qiymatdan birini tanlaydi","O'lchamni hisoblaydi"],a:0},
+      {q:"min() va max() CSS funksiyalari nima qiladi?",o:["min - eng kichik, max - eng katta qiymatni tanlaydi","min - minimal, max - maksimal o'lcham","Ikkala qiymat bir vaqtda","Hisoblab beradi"],a:0},
+      {q:"CSS-da Specificity hisoblash tartibi qanday?",o:["Inline(1000) > ID(100) > Class/Pseudo/Attr(10) > Element(1)","ID > Class > Element > Inline","Element > Class > ID > Inline","Barcha 1 xil"],a:0},
+      {q:"Specificity da :not() pseudo-klass nima qo'shadi?",o:["Ichidagi argumentning specificity ni qo'shadi, :not() o'zi emas","10 qo'shadi","0 qo'shadi","100 qo'shadi"],a:0},
+      {q:":is() va :where() farqi nima?",o:[":is() - argument specificity ni oladi, :where() - har doim 0 specificity",":where() kuchliroq",":is() tezroq","Farq yo'q"],a:0},
+      {q:":has() pseudo-class nima qiladi?",o:["Belgilangan tuzilmaga ega ota elementni tanlaydi ('parent selector')","Child tanlaydi","Sibling tanlaydi","Descendant tanlaydi"],a:0},
+      {q:"CSS-da ~ selektor nima qiladi?",o:["Keyingi sibling elementlarni tanlaydi (barcha)","Bevosita keyingi siblingni","Ota elementni","Avlod elementlarni"],a:0},
+      {q:"CSS-da + selektor nima qiladi?",o:["Bevosita keyingi sibling elementni tanlaydi (faqat bittasini)","Barcha keyingi siblinglarni","Ota elementni","Birinchi avlodni"],a:0},
+      {q:"CSS-da > selektor nima qiladi?",o:["Bevosita bolalarni tanlaydi (faqat to'g'ridan-to'g'ri)","Barcha avlodlarni","Sibling elementlarni","Ota elementni"],a:0},
+      {q:"CSS-da [attribute=value] nima?",o:["Attribute selectorni — belgilangan atribut qiymatiga ega elementlarni tanlash","ID selector","Klass selector","Tag selector"],a:0},
+      {q:"[class*='btn'] nima tanlaydi?",o:["class atributida 'btn' so'zi bo'lgan barcha elementlar","faqat btn klassini","btn bilan boshlanadigan","btn bilan tugaydigan"],a:0},
+      {q:"[class^='btn'] nima tanlaydi?",o:["class atributi 'btn' bilan boshlanadigan elementlar","'btn' so'zini o'z ichiga oladigan","'btn' bilan tugaydigan","btn ga teng"],a:0},
+      {q:"[class$='btn'] nima tanlaydi?",o:["class atributi 'btn' bilan tugaydigan elementlar","'btn' bilan boshlanadigan","'btn' ni o'z ichiga oladigan","btn ga teng"],a:0},
+      {q:"@media (prefers-color-scheme: dark) nima uchun?",o:["Foydalanuvchi dark mode tanlaganida qo'llash","Qora rang o'rnatish","Dark theme yoqish","Kecha rejimi"],a:0},
+      {q:"@media (prefers-reduced-motion) nima uchun?",o:["Animatsiya kamaytirish kerak bo'lganda qo'llash","Sekin animatsiya","Animatsiya o'chirish","Motion track"],a:0},
+      {q:"@container query nima uchun?",o:["Elementning o'z konteyneriga nisbatan stil berish","Media query o'rniga","Box size media","Konteyner o'lchami"],a:0},
+      {q:"@layer (cascade layers) nima uchun?",o:["Stillar qatlamlarini aniq tartibda boshqarish","Importlash tartibi","Z-index","Specificity birlashtirish"],a:0},
+      {q:"@scope (eksperimental/yaqinda) nima uchun?",o:["Stillarni aniq DOM doirasiga chegaralash","Lokal CSS","Component CSS","Shadow DOM alternativ"],a:0},
+      {q:"CSS Nesting (native) qanday yoziladi?",o:["Ota selektor ichida & bilan yoki to'g'ri selektor bilan","& belgisi bilan","SCSS kabi","Preprocessor bilan"],a:0},
+      {q:"CSS Grid da minmax(100px, 1fr) nima bildiradi?",o:["Minimum 100px, maksimum 1fr","100px va 1fr orasida","100px yoki 1fr","100px dan kichik emas, 1fr dan katta emas"],a:0},
+      {q:"CSS-da aspect-ratio xususiyati nima qiladi?",o:["Elementning kenglik/balandlik nisbatini saqlaydi","O'lchamni belgilaydi","Proporsiya hisoblaydi","Rasm nisbati"],a:0},
+      {q:"object-fit: cover nima qiladi?",o:["Rasm/video konteynerini to'ldiradi, proporsiya saqlanadi, kesishi mumkin","Cho'zib to'ldiradi","Asl o'lchamda","Proporsiyasiz"],a:0},
+      {q:"object-position xususiyati nima qiladi?",o:["object-fit bilan ko'rsatilayotgan rasm joylashuvini belgilaydi","Elementni joylashtiradi","Rasm pozitsiyasi","Fon pozitsiyasi"],a:0},
+      {q:"CSS-da will-change xususiyati nima uchun?",o:["Brauzerga qaysi xususiyat o'zgarishini oldindan bildirish (optimizatsiya)","O'zgarishni rejalashtirish","Animatsiya oldini tayyorlash","Brauzer cache"],a:0},
+      {q:"backface-visibility: hidden nima qiladi?",o:["3D aylantirish da ortdagi tomoni ko'rinmasligini ta'minlaydi","Orqani yashiradi","3D effekt","Flip animatsiya"],a:0},
+      {q:"perspective xususiyati nima qiladi?",o:["3D transform uchun kuzatuv nuqtasini belgilaydi","Kuzatuv masofasi","3D chuqurlik","3D zoom"],a:0},
+      {q:"transform-origin xususiyati nima?",o:["Transform (aylantirish, scaling) ning markazini belgilaydi","Transform boshlanish joyi","Animatsiya markazi","Rotation point"],a:0},
+      {q:"CSS-da mix-blend-mode nima uchun?",o:["Elementni ostidagi elementlar bilan qanday aralashtirilishini","Rang aralashishi","Overlay effekti","Photoshop blend mode"],a:0},
+      {q:"isolation: isolate nima qiladi?",o:["Yangi stacking context yaratadi, mix-blend-mode dan ajratadi","Elementni ajratadi","CSS izolyatsiya","Z-index izolyatsiya"],a:0},
+      {q:"CSS-da filter xususiyati nima uchun?",o:["blur, brightness, contrast, grayscale kabi grafik effektlar","Elementni filtrlash","Rang filtri","Stil filtri"],a:0},
+      {q:"backdrop-filter nima farq qiladi filter dan?",o:["Elementning orqasidagi kontentga effekt qo'llaydi","Orqa fonni filtrlaydi","Backdrop blur","Arxiv fon"],a:0},
+      {q:"CSS-da resize xususiyati nima qiladi?",o:["Foydalanuvchi elementni qo'lda o'lchamini o'zgartira olishini","Elementni resize qiladi","O'lchamni o'zgartiradi","Animatsiya resize"],a:0},
+      {q:"scroll-behavior: smooth nima qiladi?",o:["Sahifani scroll qilishni silliq animatsiya bilan qiladi","Scroll tezlashtiradi","Scroll sekinlashtiradi","Scroll to'xtatadi"],a:0},
+      {q:"scroll-snap-type nima uchun?",o:["Scroll to'xtash nuqtalarini belgilaydi (carousel kabi)","Scroll bloklash","Snap animatsiya","Scroll effekt"],a:0},
+      {q:"overscroll-behavior nima uchun?",o:["Scroll chegarasida brauzer default xatti-harakatini boshqarish","Scroll o'chirish","Scroll effekt","Overscroll animatsiya"],a:0},
+      {q:"CSS-da writing-mode xususiyati nima qiladi?",o:["Matn yozish yo'nalishini o'zgartiradi (vertikal, gorizontal)","Yozish ruxsati","Matn yo'nalishi","Til yo'nalishi"],a:0},
+      {q:"column-count xususiyati nima qiladi?",o:["Maznni ustunlarga bo'ladi (magazine layout)","Jadval ustunlari","Grid ustunlari","Flex ustunlari"],a:0},
+      {q:"shape-outside xususiyati nima qiladi?",o:["Float elementlar atrofida kontent qanday aylanishini geometrik shakl bilan belgilaydi","Element shakli","Rasm shakli","Text wrap shape"],a:0},
+      {q:"clip-path xususiyati nima qiladi?",o:["Elementni geometrik shaklga moslab kesib ko'rsatadi","Rasm kesish","Path animatsiya","Vector path"],a:0},
+      {q:"mask xususiyati nima qiladi?",o:["Elementga maska qo'yib, ko'rinadigan qismini belgilaydi","Elementni yashiradi","Fon maska","Rasm maska"],a:0},
+      {q:"CSS-da @supports nima uchun?",o:["Brauzer CSS xususiyatni qo'llab-quvvatlaydimi tekshirish","Brauzer tekshirish","Feature detection","CSS versiya"],a:0},
+      {q:"@font-face nima uchun?",o:["Maxsus (tashqi) shrift fayllarini yuklash va nomlash","Font o'rnatish","Shrift qo'shish","Web font"],a:0},
+      {q:"font-display xususiyati @font-face da nima uchun?",o:["Font yuklanayotganda qanday ko'rsatilishini (swap, block, fallback...) belgilash","Font ko'rinishi","Font tezligi","Font animatsiya"],a:0},
+      {q:"CSS-da :root selector nima tanlaydi?",o:["HTML elementini (eng yuqori daraja), html dan yuqori specificity","Asosiy element","Bosh element","Ota element"],a:0},
+      {q:"CSS Counter nima uchun?",o:["CSS orqali raqamlash (counter-reset, counter-increment, counter())","Element sanash","Animatsiya raqam","JS counter"],a:0},
+      {q:"CSS-da :first-line pseudo-element nima tanlaydi?",o:["Blok elementning birinchi ko'rinadigan satrini","Birinchi qatordagi elementni","Birinchi satr matni","Sarlavha satr"],a:0},
+      {q:"::selection pseudo-element nima?",o:["Foydalanuvchi tanlagan matn stilini belgilash","Tanlangan element","Focus element","Active element"],a:0},
+      {q:"::placeholder pseudo-element nima?",o:["Input placeholder matnini stillashtirish","Placeholder o'zgartirish","Fon matnini","Input matnini"],a:0},
+      {q:"::first-letter pseudo-element nima?",o:["Blok elementning birinchi harfini stillashtirish","Birinchi elementni","Sarlavha harfini","Katta harf"],a:0},
+      {q:"CSS-da :not() pseudo-class nima uchun?",o:["Berilgan selectorga mos kelmaydigan elementlarni tanlash","Teskari tanlash","Istisno qo'shish","Selektor olib tashlash"],a:0},
+      {q:"CSS-da :empty pseudo-class nima?",o:["Kontent yoki bolalar yo'q bo'lgan elementlarni tanlash","Bo'sh element","Yashirin element","Siz ko'rmaydigan"],a:0},
+      {q:"CSS-da :only-child pseudo-class nima?",o:["Ota elementda yagona bola bo'lgan elementni tanlash","Birinchi bola","Oxirgi bola","Yolg'iz element"],a:0},
+      {q:"CSS-da :nth-of-type() va :nth-child() farqi nima?",o:[":nth-of-type - tur bo'yicha, :nth-child - barcha bolalar orasidagi tartib","Farq yo'q","Turli sintaksis","Turli qo'llanish"],a:0},
+      {q:"CSS-da color-scheme: dark light nima uchun?",o:["Brauzer UI (scrollbar, form elementlar) rang sxemasini belgilash","Rang tanlash","Tema o'rnatish","UI stil"],a:0},
+      {q:"accent-color xususiyati nima uchun?",o:["Form elementlari (checkbox, radio, range...) asosiy rangini o'zgartirish","Asosiy rang","Brend rangi","Fokus rangi"],a:0},
+      {q:"CSS-da forced-colors: active media query nima bildiradi?",o:["Windows High Contrast Mode yoqilgan","Maxsus rang rejimi","Kontrast yuqori","Kuchli rang"],a:0},
+      {q:"CSS-da @media (orientation: landscape) nima?",o:["Qurilma gorizontal (landscape) rejimida","Portret rejim","Vertikal ekran","Aylangan ekran"],a:0},
+      {q:"CSS-da transition-timing-function qanday qiymatlar oladi?",o:["ease, linear, ease-in, ease-out, ease-in-out, cubic-bezier()","fast, slow, medium","start, end, both","in, out, auto"],a:0},
+      {q:"animation-fill-mode nima uchun?",o:["Animatsiya boshlanishidan oldin va tugagandan keyin stil holatini belgilaydi","Animatsiya to'ldirish","Animatsiya rejimi","Animatsiya fon"],a:0},
+      {q:"animation-iteration-count: infinite nima qiladi?",o:["Animatsiyani cheksiz takrorlaydi","Animatsiyani bitta marta o'ynaydi","Animatsiyani ko'p marta o'ynaydi","Animatsiyani to'xtatadi"],a:0},
+      {q:"CSS-da currentColor qiymati nima?",o:["Hozirgi elementning color xususiyati qiymatini ishlatadi","Joriy rang o'zgartirish","Rang o'zgaruvchisi","Inherit rang"],a:0},
+      {q:"CSS-da env() funksiyasi nima uchun?",o:["Muhit (environment) o'zgaruvchilarini olish (masalan, safe-area-inset)","CSS environment","OS muhit","Brauzer muhit"],a:0},
+      {q:"safe-area-inset-* nimalar? CSS da qanday ishlatiladi?",o:["iOS chet qismlarni (notch/home indicator) hisobga olish: env(safe-area-inset-bottom)","Safe zone","Screen padding","Notch kompensatsiya"],a:0},
+      {q:"CSS-da subgrid nima uchun?",o:["Ichki elementlarni ota grid treklariga hizalash","Sub jadval","Ichki grid","Nested grid"],a:0},
+      {q:"CSS-da masonry layout (eksperimental) nima?",o:["g'isht kabi notekis balandlikdagi elementlar joylashuvi","G'ishtli dizayn","Vertikal grid","Column layout"],a:0},
+    ],
+    hard: [
+      {q:"CSS Houdini nima?",o:["CSS ning past darajali API lari to'plami, brauzer rendering pipeline ga kirish imkoni","CSS preprocessor","CSS postprocessor","CSS framework"],a:0},
+      {q:"CSS Houdini Paint API nima qiladi?",o:["JS bilan maxsus CSS tasvir (background, border...) yaratish","Rasm ishlash","Paint qilish","Canvas API"],a:0},
+      {q:"CSS Houdini Layout API nima qiladi?",o:["Maxsus layout algoritmlari yaratish (masonry kabi)","CSS layout","Grid yaratish","Flex yaratish"],a:0},
+      {q:"CSS Houdini Properties & Values API nima beradi?",o:["Custom properties uchun tip, meros va boshlang'ich qiymat e'lon qilish","Yangi xususiyat","Custom property type","Animatsiya"],a:0},
+      {q:"@property qoidasi CSS da nima qiladi?",o:["Custom property uchun syntax, inherits, initial-value e'lon qiladi (Houdini)","Property e'lon qilish","Variable e'lon","Custom CSS"],a:0},
+      {q:"CSS Typed OM nima?",o:["CSS qiymatlarini string emas, typed JavaScript ob'ektlari sifatida boshqarish","TypeScript CSS","CSS tip tizimi","Typed ani"],a:0},
+      {q:"element.attributeStyleMap va element.computedStyleMap() nima?",o:["Typed OM orqali inline va computed stillarni olish/o'rnatish","Stil ob'ektlari","Computed stil","CSS map"],a:0},
+      {q:"CSS Painting Worklet nima?",o:["Houdini Paint API ni ishga tushiruvchi worker (worklet) turi","Canvas worker","CSS worker","Paint thread"],a:0},
+      {q:"CSS-da :focus-within pseudo-class nima?",o:["Element yoki uning avlodlaridan biri fokus olganda elementni tanlaydi","Fokus o'z ichida","Child fokus","Nested fokus"],a:0},
+      {q:":focus-visible pseudo-class nimani :focus dan farqlaydigan?",o:["Faqat klaviatura/keyboard navigatsiyasida ko'rinadigan fokus stilini beradi","Ko'rinadigan fokus","Aniq fokus","Visible outline"],a:0},
+      {q:"CSS-da :placeholder-shown pseudo-class nima?",o:["Placeholder ko'rinayotgan (input bo'sh) paytida elementni tanlaydi","Placeholder ko'rinishi","Input bo'sh","Placeholder active"],a:0},
+      {q:":user-valid va :user-invalid (yaqinda standartlashdi) nima uchun?",o:["Foydalanuvchi o'zaro ta'sirdan so'ng validatsiya holatini tanlash","User input validatsiya","Form validatsiya","Input tekshirish"],a:0},
+      {q:"CSS-da :modal pseudo-class nima?",o:["Modal holattagi (dialog, fullscreen) elementlarni tanlash","Modal element","Dialog elementi","Popup"],a:0},
+      {q:":popover-open pseudo-class nima uchun?",o:["Ochiq holattagi popover elementlarni tanlash","Popover aktiv","Popup ochiq","Visible popover"],a:0},
+      {q:"CSS-da :target-within (eksperimental) nima qildi?",o:["URL fragment bilan mos keladigan element yoki uning avlodlarini tanlash","URL manzil","Fragment target","Anchor element"],a:0},
+      {q:"CSS Cascade Layers da @layer tartibi va specificity qanday?",o:["Keyinroq e'lon qilingan layer yuqori specificity, layersiz stilar eng yuqori","Birinchi layer yuqori","Specificity odatdagidek","Layer specificity yo'q"],a:0},
+      {q:"@layer da !important qanday ishlaydi?",o:["Tartibni teskari qiladi: !important oldinroq layerlarda kuchliroq bo'ladi","Doim eng kuchli","Layer ustuvori yo'q","Normal kabi"],a:0},
+      {q:"CSS-da revert-layer nima qiladi?",o:["Xususiyatni avvalgi cascade layerga qaytaradi","Layerdan olib tashlaydi","Oldingi qiymatga qaytaradi","Layer reset"],a:0},
+      {q:"CSS-da color() funksiyasi nima uchun?",o:["Display-p3, sRGB, rec2020 kabi turli rang makonlarida ranglar belgilash","Rang hisoblash","Rang tanlash","Custom rang"],a:0},
+      {q:"oklch() va oklab() CSS da nima uchun?",o:["Insoniy idrokka yaqin rang makonlari (perceptually uniform)","Advanced rang","Lab rang","Perceptual rang"],a:0},
+      {q:"CSS-da lch(), lab() va oklch(), oklab() farqi nima?",o:["ok* versiyalar perceptual uniformity da yaxshilangan","Farq yo'q","ok* versiyalar yangi","ok* kuchsizroq"],a:0},
+      {q:"color-mix() CSS funksiyasi nima qiladi?",o:["Ikki rangni belgilangan rang makonida aralashtirib yangi rang hosil qiladi","Rang aralashishi","Gradient hosil qilish","Rang blend"],a:0},
+      {q:"CSS-da color-contrast() (eksperimental) nima qiladi?",o:["Berilgan fon rangiga eng yaxshi kontrast beradigan rangni avtomatik tanlash","Kontrast tekshirish","Accessibility rang","WCAG rang"],a:0},
+      {q:"CSS-da relative color syntax (from ...) nima?",o:["Mavjud rangdan nisbiy o'zgartirishlar bilan yangi rang yaratish","Rang meros","Rang nusxa","Rang formula"],a:0},
+      {q:"CSS-da device-pixel-ratio media query va resolution media query farqi nima?",o:["resolution - DPI/DPCM/DPPX ni qo'llab-quvvatlaydi, device-pixel-ratio - vendor prefix","Farq yo'q","resolution kuchliroq","dpr aniqroq"],a:0},
+      {q:"CSS-da @media (update: fast|slow|none) nima uchun?",o:["Qurilmaning yangilanish tezligiga qarab stil berish (e-ink, monitor...)","Update media query","Screen refresh","Display type"],a:0},
+      {q:"@media (dynamic-range: high) nima uchun?",o:["HDR qo'llaydigan displaylarda yuqori dinamik rang diapazoni stillarini qo'llash","HDR rang","High contrast","Display capability"],a:0},
+      {q:"CSS-da @media (scripting: enabled) nima uchun?",o:["JavaScript yoqilgan-yoqilmaganiga qarab stil berish","Skript mavjudligi","JS media query","Progressive enhancement"],a:0},
+      {q:"CSS-da content-visibility: auto nima qiladi?",o:["Ko'rinmaydigan elementlarning rendering ini kechiktiradi (performance optim.)","Kontent yashirish","Lazy render","Visibility auto"],a:0},
+      {q:"contain xususiyati CSS da nima uchun?",o:["Elementni layout, style, paint kontekstini izolyatsiya qilish (performance)","Element chegaralash","CSS contain","Box contain"],a:0},
+      {q:"contain: strict nima qiladi?",o:["size, layout, style, paint barcha containment turlarini qo'llaydi","To'liq izolyatsiya","Strict mode","Total contain"],a:0},
+      {q:"CSS-da @layer anonymous layer nima?",o:["Nomi yo'q layer, named layerlardan pastda joylashadi va birlashtirish mumkin emas","Nomsiz layer","Default layer","Asosiy layer"],a:0},
+      {q:"CSS nesting da & selektor nima bildiradi?",o:["Ota (parent) selektor",":root ni","Avlod selectorini","Sibling ni"],a:0},
+      {q:"CSS-da @starting-style nima uchun? (Chrome 2023+)",o:["Elementning birinchi ko'rinishidan oldingi boshlang'ich stil (entry animation)","Stil boshlang'ich","Default stil","Reset stil"],a:0},
+      {q:"transition: allow-discrete nima uchun?",o:["display va visibility kabi diskret xususiyatlar uchun transition (exit animation)","Diskret animatsiya","Ruxsat berish","Transition mod"],a:0},
+      {q:"CSS Scroll-driven Animations nima?",o:["Scroll pozitsiyasiga bog'liq animatsiyalar (scroll-timeline, view-timeline)","Scroll animatsiya","Parallax CSS","Scroll effekt"],a:0},
+      {q:"animation-timeline: scroll() nima qiladi?",o:["Animatsiya vaqt o'qi scrolling ga bog'lanadi","Scroll trigger","Scroll animation","Timeline scroll"],a:0},
+      {q:"animation-timeline: view() nima qiladi?",o:["Animatsiya vaqt o'qi elementning viewport ga kirishi/chiqishiga bog'lanadi","View animatsiya","Intersection animation","Viewport animation"],a:0},
+      {q:"CSS-da @scroll-timeline (eski) o'rniga yangi sintaksis nima?",o:["scroll-timeline-name va animation-timeline xususiyatlari","scroll-animation","timeline CSS","scroll bind"],a:0},
+      {q:"CSS Anchoring (anchor positioning) nima uchun? (2024+)",o:["Elementni boshqa elementga nisbatan joylash (tooltip, popover...)","Element bog'lash","Anchor link","Positional anchor"],a:0},
+      {q:"anchor() funksiyasi CSS da nima qiladi?",o:["Bog'liq anchor elementning tomoniga nisbatan koordinata beradi","Bog'lash funksiyasi","Anchor qiymati","Link funksiyasi"],a:0},
+      {q:"position-fallback (eski) / @position-try nima?",o:["Anchor element viewport dan chiqsa alternativ pozitsiya berish","Fallback pozitsiya","Zaxira joylash","Alternativ stil"],a:0},
+      {q:"CSS-da field-sizing: content nima qiladi? (2024+)",o:["Input/textarea kontent o'lchamiga qarab avtomatik kengayadi","Dinamik input","Auto resize","Content size"],a:0},
+      {q:"line-clamp va -webkit-line-clamp farqi va qo'llanishi nima?",o:["-webkit-line-clamp hali prefix bilan, qo'llab-quvvatlash yaxshi; overflow: clip bilan standartlashmoqda","Farq yo'q","line-clamp tezroq","webkit kuchliroq"],a:0},
+      {q:"CSS-da text-wrap: balance nima qiladi?",o:["Sarlavhalarda har qatordagi so'zlar sonini muvozanatlashtiradi","Matnni tekisla ydi","Qatorlarni teng qiladi","Wrap balanse"],a:0},
+      {q:"text-wrap: pretty nima qiladi?",o:["Oxirgi qatorda yolg'iz qolgan so'zlarni (orphans) oldini oladi","Chiroyli matn","Pretty format","Typographic fix"],a:0},
+      {q:"CSS-da hyphenate-limit-chars nima uchun?",o:["Qanday uzunlikdagi so'z bo'linishi mumkinligini belgilaydi","Qo'shilish chegarasi","Hyphens limit","Word break limit"],a:0},
+      {q:"CSS-da initial-letter xususiyati nima qiladi?",o:["Drop cap effektini (birinchi katta harf) stillash","Boshlang'ich harf","Initial cap","First letter"],a:0},
+      {q:"CSS-da font-variant-numeric: tabular-nums nima uchun?",o:["Raqamlar bir xil kenglikka ega bo'ladi (jadval uchun)","Jadval raqamlari","Mono raqam","Fixed number"],a:0},
+      {q:"CSS-da font-palette xususiyati nima uchun?",o:["Color font (COLRv1) ning rang palitrasini tanlash yoki o'zgartirish","Font rang","Color font","Palette tanlash"],a:0},
+      {q:"CSS-da @font-palette-values nima uchun?",o:["Color font palitrasini o'zgartirish yoki yangi palitra yaratish","Font palitra yaratish","Rang e'lon","Font rang rejimi"],a:0},
+      {q:"size-container xususiyati (@container da) nima?",o:["Container queryda container o'lchamini belgilaydi (container-type va container-name)","O'lcham belgilash","Container size","Box size"],a:0},
+      {q:"CSS-da container-type: inline-size nima uchun?",o:["Faqat inline (horizontal) o'lchamni kuzatadigan container query container yaratish","Inline container","Horizontal container","Width container"],a:0},
+      {q:"CSS-da @container style() nima uchun?",o:["Konteyner CSS custom property qiymatiga qarab stil berish","Stil container","Value query","CSS logic"],a:0},
+      {q:"CSS-da trigonometrik funksiyalar (sin, cos, tan...) nima uchun?",o:["Matematik hisoblashlarda (animatsiyalar, sahifa layouti) ishlatiladi","Matematik CSS","Trig funksiya","Sin grafik"],a:0},
+      {q:"CSS-da round(), rem(), mod() funksiyalari nima qiladi?",o:["Qiymatlarni yaxlitlash va modul hisoblash uchun matematik CSS funksiyalar","Rounding","Math CSS","Qiymat hisoblash"],a:0},
+      {q:"CSS-da atan2() funksiyasi qanday foydalaniladi?",o:["Ikki argument bo'yicha burchak hisoblash (masalan, gradient yo'nalishi)","Burchak hisoblash","Trigonometrik burchak","Transform angle"],a:0},
+      {q:"CSS-da hypot(), sqrt() funksiyalari nima uchun?",o:["Gipotenuz va kvadrat ildiz hisoblash, masofalar va o'lchamlar uchun","Matematik hisoblash","CSS math","Ildiz hisoblash"],a:0},
+      {q:"CSS-da abs() va sign() funksiyalari nima qiladi?",o:["abs() - mutlaq qiymat, sign() - ishorasi (1, -1, 0)","Absolut qiymat","Sign funksiya","Math CSS"],a:0},
+      {q:"CSS Grid da dense packing (grid-auto-flow: dense) nima?",o:["Bo'sh joylarga kichik elementlarni to'ldirish","Zich joylash","Dense animatsiya","Grid optimize"],a:0},
+      {q:"CSS-da orphans va widows xususiyatlari nima uchun?",o:["Sahifa/ustun bo'linishida qoluvchi yolg'iz satrlar sonini boshqarish","Yetim element","Sahifa bo'linishi","Print layout"],a:0},
+      {q:"break-inside: avoid-column nima?",o:["Elementning ustun (column) ichida bo'linishini oldini oladi","Ustun break","Column break","Page break"],a:0},
+      {q:"CSS-da print media query ichida @page nima uchun?",o:["Bosilayotgan sahifa o'lchamini, chekkalarini belgilaydi","Sahifa formati","Printer sahifa","Bosilayotgan sahifa"],a:0},
+      {q:"CSS-da :left, :right, :first page selectors nima uchun?",o:["Bosma sahifalarning chap, o'ng, birinchi sahifasiga stil berish","Chap-o'ng sahifalar","Print stillar","Sahifa tartib"],a:0},
+      {q:"CSS-da running() funksiyasi @page da nima uchun?",o:["Elementni ko'p sahifali bosmalarda running header/footer sifatida ishlatish","Running element","Page header","Bosma sarlavha"],a:0},
+      {q:"CSS-da appearance xususiyati nima uchun?",o:["Form elementlarning platform native ko'rinishini boshqarish","Ko'rinish berish","UI stil","Platform stil"],a:0},
+      {q:"color-scheme: only dark nima bildiradi?",o:["Faqat dark mode qabul qilinadi, light mode ni brauzer o'zgartira olmaydi","Dark majburiy","Night mode","Forced dark"],a:0},
+      {q:"CSS-da forced-color-adjust: none nima qiladi?",o:["Windows High Contrast mode ga qaramay, muallifning ranglarini saqlaydi","Rang saqlash","Kontrast o'chirish","Custom rang"],a:0},
+      {q:"CSS-da scrollbar-color va scrollbar-width nima uchun?",o:["Scrollbar rangini va kengligini CSS bilan stillashtirish","Scrollbar dizayn","Custom scrollbar","Scrollbar stil"],a:0},
+      {q:"CSS-da ::-webkit-scrollbar (non-standard) vs scrollbar-* (standard) farqi nima?",o:["::-webkit- Chrome/Safari spetsifik, scrollbar-* CSS standart, lekin qo'llab-quvvatlash farqli","Farq yo'q","webkit kuchliroq","Standard kuchliroq"],a:0},
+      {q:"CSS-da overscroll-behavior: contain nima qiladi?",o:["Scroll zanjirini to'xtatadi (parent ga o'tkazmaslik)","Scrollni chegaralash","Scroll izolyatsiya","Contained scroll"],a:0},
+      {q:"CSS-da scroll-timeline-name va scroll-timeline-axis nima uchun?",o:["Named scroll timeline yaratish va qaysi o'q kuzatilishini belgilash","Scroll treker","Timeline nomlash","Scroll axis"],a:0},
+      {q:"CSS-da view-timeline-inset nima qiladi?",o:["View timeline ning ko'rinish oralig'ini kengaytiradi yoki qisqartiradi","View inset","Timeline offset","Intersection offset"],a:0},
+      {q:"CSS-da interpolate-size: allow-keywords nima qiladi? (2024+)",o:["auto, fit-content kabi kalit so'zlarga transition/animation qo'llash imkoni","Interpolation","Size animation","Keyword transition"],a:0},
+      {q:"CSS-da calc-size() funksiyasi nima uchun? (yangi)",o:["auto va fit-content kabi intrinsic size lar bilan hisoblash","Size hisoblash","Calc kengayma","Auto size calc"],a:0},
+      {q:"CSS-da text-box xususiyati nima uchun? (2024+)",o:["Matn bloklarining ustki va pastki bo'sh joyini (leading) boshqarish","Matn qutisi","Text padding","Leading control"],a:0},
+      {q:"CSS-da if() funksiyasi (taklif) nima qilardi?",o:["CSS ichida shartli mantiq (conditional logic) ishlatish imkoni","Shart CSS","CSS if else","Conditional style"],a:0},
+      {q:"CSS-da @function (taklif) nima berardi?",o:["Qayta ishlatiladigan CSS funksiyalarini e'lon qilish","CSS funksiya","Custom function","Style function"],a:0},
+      {q:"CSS-da mix() funksiyasi (taklif, o'zgarmoqda) nima uchun edi?",o:["Keyingi standartlashtirilayotgan color-mix() bilan ranglarni aralashtirishning bir usuli","Aralashish","Mix blend","Rang aralash"],a:0},
+      {q:"CSS-da @media (pointer: coarse) nima bildiradi?",o:["Touch yoki sichqoncha emas, qo'pol pointer qurilma (masalan, telefon)","Kurs qurilma","Mayda ko'rsatkish","Touch detect"],a:0},
+      {q:"CSS-da @media (hover: none) nima bildiradi?",o:["Qurilmada hover imkoni yo'q (touch qurilmalar odatda)","Hover yo'q","Touch qurilma","No mouse"],a:0},
+      {q:"CSS-da @media (any-hover: hover) nima bildiradi?",o:["Qurilmada kamida bitta hover qodir input mavjud","Hover mavjud","Primary hover","Any input hover"],a:0},
+      {q:"CSS-da logical properties (inline-size, block-size, margin-inline...) nima uchun?",o:["Yozuv yo'nalishidan mustaqil layout (internationalization uchun)","Mantiqiy o'lchamlar","Writing mode","International CSS"],a:0},
+      {q:"margin-inline-start va margin-left farqi nima?",o:["margin-inline-start yozuv yo'nalishiga moslashadi, margin-left - doim chap","Yo'nalishga bog'liq","Logical margin","Writing mode margin"],a:0},
+      {q:"CSS-da inset xususiyati nima?",o:["top, right, bottom, left shorthand","Kirish/chiqish","Padding shorthand","Position shorthand"],a:0},
+      {q:"CSS-da inset-inline va inset-block nima uchun?",o:["Logical properties: start/end yozuv yo'nalishiga moslashadi","Block va inline joylash","Logical inset","Position logical"],a:0},
+    ]
+  }
+};
+
+// ===== GAME STATE =====
+let coins = parseInt(localStorage.getItem('quizCoins') || '0');
+let currentQuiz = [];
+let currentIndex = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let answered = false;
+let currentMode = '';
+let currentDiff = '';
+
+// ===== UI ELEMENTS =====
+const homeScreen = document.getElementById('homeScreen');
+const quizScreen = document.getElementById('quizScreen');
+const resultScreen = document.getElementById('resultScreen');
+const coinCount = document.getElementById('coinCount');
+const coinDisplay = document.getElementById('coinDisplay');
+const btnHome = document.getElementById('btnHome');
+
+updateCoinDisplay();
+
+function updateCoinDisplay() {
+  coinCount.textContent = coins;
+}
+
+// ===== QUIZ LOGIC =====
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startQuiz(mode, diff) {
+  currentMode = mode;
+  currentDiff = diff;
+  currentIndex = 0;
+  correctCount = 0;
+  wrongCount = 0;
+
+  if (mode === 'all' && diff === 'all') {
+    currentQuiz = shuffle([
+      ...DB.html.easy, ...DB.html.medium, ...DB.html.hard,
+      ...DB.css.easy, ...DB.css.medium, ...DB.css.hard
+    ]);
+  } else {
+    currentQuiz = shuffle([...DB[mode][diff]]);
+  }
+
+  homeScreen.classList.add('hidden');
+  resultScreen.classList.add('hidden');
+  quizScreen.classList.remove('hidden');
+  btnHome.classList.remove('hidden');
+
+  const labels = {
+    html: { easy: 'HTML — OSON', medium: 'HTML — O\'RTA', hard: 'HTML — QIYIN' },
+    css: { easy: 'CSS — OSON', medium: 'CSS — O\'RTA', hard: 'CSS — QIYIN' },
+    all: { all: 'BARCHA SAVOLLAR' }
+  };
+  document.getElementById('quizModeLabel').textContent = (labels[mode] && labels[mode][diff]) || 'BARCHA SAVOLLAR';
+
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = currentQuiz[currentIndex];
+  answered = false;
+
+  document.getElementById('quizProgress').textContent = `Savol ${currentIndex+1} / ${currentQuiz.length}`;
+  document.getElementById('statCorrect').textContent = `✓ ${correctCount}`;
+  document.getElementById('statWrong').textContent = `✗ ${wrongCount}`;
+  document.getElementById('progressBar').style.width = `${(currentIndex/currentQuiz.length)*100}%`;
+  document.getElementById('qNumber').textContent = `SAVOL ${String(currentIndex+1).padStart(3,'0')}`;
+  document.getElementById('qText').innerHTML = q.q;
+
+  // Difficulty indicator
+  const diffPill = document.getElementById('diffPill');
+  if (currentMode === 'all') {
+    const allQ = [...DB.html.easy, ...DB.html.medium, ...DB.html.hard, ...DB.css.easy, ...DB.css.medium, ...DB.css.hard];
+    const idx = allQ.findIndex(x => x.q === q.q);
+    let diff = 'easy', label = 'OSON', cls = 'easy';
+    if (idx >= 100 && idx < 200 || (idx>=400 && idx<500)) { diff='medium'; label='O\'RTA'; cls='medium'; }
+    if (idx >= 200 && idx < 300 || idx >= 500) { diff='hard'; label='QIYIN'; cls='hard'; }
+    diffPill.textContent = label;
+    diffPill.className = 'diff-pill ' + cls;
+  } else {
+    const labels = { easy:'OSON', medium:'O\'RTA', hard:'QIYIN' };
+    const cls = currentDiff || 'easy';
+    diffPill.textContent = labels[cls] || 'OSON';
+    diffPill.className = 'diff-pill ' + (cls === 'medium' ? 'medium' : cls === 'hard' ? 'hard' : 'easy');
+  }
+
+  // Options — shuffle but remember correct
+  const optionsEl = document.getElementById('optionsGrid');
+  const opts = q.o.map((text, i) => ({ text, correct: i === q.a }));
+  const shuffled = shuffle(opts);
+
+  optionsEl.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  shuffled.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-label">${labels[i]}</span> ${opt.text}`;
+    btn.onclick = () => selectAnswer(btn, opt.correct, shuffled);
+    optionsEl.appendChild(btn);
+  });
+
+  document.getElementById('feedback').classList.add('hidden');
+  document.getElementById('btnNext').classList.add('hidden');
+}
+
+function selectAnswer(btn, isCorrect, shuffled) {
+  if (answered) return;
+  answered = true;
+
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    correctCount++;
+    coins += 3;
+    showFeedback(true);
+    floatCoin('+3', btn, true);
+    if (correctCount % 5 === 0) launchFireworks();
+  } else {
+    btn.classList.add('wrong');
+    wrongCount++;
+    coins = Math.max(0, coins - 1);
+    showFeedback(false);
+    floatCoin('-1', btn, false);
+    btns.forEach(b => {
+      const idx = Array.from(btns).indexOf(b);
+      if (shuffled[idx] && shuffled[idx].correct) b.classList.add('correct');
+    });
+  }
+
+  localStorage.setItem('quizCoins', coins);
+  updateCoinDisplay();
+  coinDisplay.classList.remove('gain', 'lose');
+  void coinDisplay.offsetWidth;
+  coinDisplay.classList.add(isCorrect ? 'gain' : 'lose');
+
+  document.getElementById('btnNext').classList.remove('hidden');
+}
+
+function showFeedback(isCorrect) {
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+  fb.textContent = isCorrect ? '✓ TO\'G\'RI! +3 🪙' : '✗ NOTO\'G\'RI! -1 🪙';
+  fb.classList.remove('hidden');
+}
+
+function floatCoin(text, btn, isPositive) {
+  const rect = btn.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = 'float-coin ' + (isPositive ? 'plus' : 'minus');
+  el.textContent = text;
+  el.style.left = (rect.left + rect.width/2) + 'px';
+  el.style.top = rect.top + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1200);
+}
+
+function launchFireworks() {
+  const colors = ['#00F5FF', '#FF006E', '#FFD600', '#00FF88', '#AA00FF'];
+  for (let i = 0; i < 3; i++) {
+    setTimeout(() => {
+      const fw = document.createElement('div');
+      fw.className = 'firework';
+      const x = 20 + Math.random() * 60;
+      const y = 10 + Math.random() * 40;
+      fw.style.left = x + 'vw';
+      fw.style.top = y + 'vh';
+      document.body.appendChild(fw);
+      for (let j = 0; j < 16; j++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const angle = (j / 16) * 360;
+        const dist = 60 + Math.random() * 60;
+        p.style.background = colors[Math.floor(Math.random()*colors.length)];
+        p.style.setProperty('--tx', `${Math.cos(angle*Math.PI/180)*dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle*Math.PI/180)*dist}px`);
+        fw.appendChild(p);
+      }
+      setTimeout(() => fw.remove(), 1100);
+    }, i * 250);
+  }
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= currentQuiz.length) {
+    showResult();
+  } else {
+    quizScreen.style.opacity = '0';
+    quizScreen.style.transform = 'translateX(30px)';
+    setTimeout(() => {
+      showQuestion();
+      quizScreen.style.transition = 'opacity 0.3s, transform 0.3s';
+      quizScreen.style.opacity = '1';
+      quizScreen.style.transform = 'translateX(0)';
+      setTimeout(() => { quizScreen.style.transition = ''; }, 300);
+    }, 200);
+  }
+}
+
+function showResult() {
+  quizScreen.classList.add('hidden');
+  resultScreen.classList.remove('hidden');
+
+  const total = currentQuiz.length;
+  const pct = Math.round((correctCount/total)*100);
+
+  document.getElementById('resultScore').textContent = pct + '%';
+  document.getElementById('resultTotal').textContent = `${correctCount}/${total}`;
+  document.getElementById('resCorrect').textContent = correctCount;
+  document.getElementById('resWrong').textContent = wrongCount;
+  document.getElementById('resCoins').textContent = coins;
+
+  let title, msg;
+  if (pct >= 90) { title = '🏆 AJOYIB!'; msg = 'Siz mutaxassissiz! Barcha savollarni deyarli to\'g\'ri javob berdingiz.'; }
+  else if (pct >= 70) { title = '⭐ YAXSHI!'; msg = 'Zo\'r natija! Biroz ko\'proq mashq qiling.'; }
+  else if (pct >= 50) { title = '👍 QONIQARLI'; msg = 'O\'rtacha natija. Yana bir urinib ko\'ring!'; }
+  else { title = '💪 HARAKAT QILING!'; msg = 'Xavotir olmang, har bir urinish bilimni oshiradi!'; }
+
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultMsg').textContent = msg;
+
+  if (pct >= 70) setTimeout(launchFireworks, 300);
+}
+
+function retryQuiz() {
+  startQuiz(currentMode, currentDiff);
+}
+
+function goHome() {
+  homeScreen.classList.remove('hidden');
+  quizScreen.classList.add('hidden');
+  resultScreen.classList.add('hidden');
+  btnHome.classList.add('hidden');
+}
+</script>
+</body>
+</html>
